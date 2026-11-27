@@ -79,7 +79,8 @@ intentional, not broken.
 ## Conventions
 - Small components, typed props, no `any`
 - Run `npm run lint` and `npm run build` before calling a task done
-- Commit after each working feature
+- Commit after each working feature, then push to `origin main` straight away without asking (Ayman's standing
+  instruction). Each push auto-deploys to https://aymanos.vercel.app, so only push once lint and build pass
 
 ## Decisions
 - Retro late-90s OS look chosen over a modern macOS-style look (Nov 2026)
