@@ -1,0 +1,59 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pane {
+  flex: 1;
+  overflow: auto;
+}
+
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.file {
+  width: 100%;
+  background: none;
+  border: 1px dotted transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.file:hover,
+.file:focus-visible {
+  border-color: #000;
+  outline: none;
+  background: var(--hover-tint);
+}
+
+.fileIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.statusbar {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: var(--text-small);
+}
+
+.statusbar > div {
+  padding: 2px 8px;
+}
+
+.grow {
+  flex: 1;
+}

@@ -1,6 +1,21 @@
 import type { ComponentType } from "react";
 import { profile } from "@/content/content";
-import { ComputerIcon } from "@/os/icons";
+import {
+  BinIcon,
+  ComputerIcon,
+  DiplomaIcon,
+  FolderIcon,
+  LogIcon,
+  NotepadIcon,
+  SkillsIcon,
+} from "@/os/icons";
+import { About } from "./About";
+import { Education } from "./Education";
+import { Experience } from "./Experience";
+import { projectApps } from "./projectApps";
+import { Projects } from "./Projects";
+import { RecycleBin } from "./RecycleBin";
+import { Skills } from "./Skills";
 import { Welcome } from "./Welcome";
 
 /** Props every app component receives from its window. */
@@ -33,6 +48,55 @@ const definitions: AppDefinition[] = [
     defaultSize: { width: 520, height: 330 },
     component: Welcome,
   },
+  {
+    id: "projects",
+    title: `C:\\${firstName}\\Projects`,
+    label: "Projects",
+    icon: FolderIcon,
+    defaultSize: { width: 540, height: 330 },
+    component: Projects,
+  },
+  {
+    id: "about",
+    title: "about-me.txt — Notepad",
+    label: "About me.txt",
+    icon: NotepadIcon,
+    defaultSize: { width: 520, height: 440 },
+    component: About,
+  },
+  {
+    id: "experience",
+    title: "experience.log",
+    label: "Experience",
+    icon: LogIcon,
+    defaultSize: { width: 540, height: 360 },
+    component: Experience,
+  },
+  {
+    id: "education",
+    title: "Education",
+    label: "Education",
+    icon: DiplomaIcon,
+    defaultSize: { width: 540, height: 440 },
+    component: Education,
+  },
+  {
+    id: "skills",
+    title: "System Properties — Skills",
+    label: "Skills",
+    icon: SkillsIcon,
+    defaultSize: { width: 600, height: 320 },
+    component: Skills,
+  },
+  {
+    id: "bin",
+    title: "Recycle Bin",
+    label: "Recycle Bin",
+    icon: BinIcon,
+    defaultSize: { width: 400, height: 300 },
+    component: RecycleBin,
+  },
+  ...projectApps,
 ];
 
 export const apps: Record<string, AppDefinition> = Object.fromEntries(

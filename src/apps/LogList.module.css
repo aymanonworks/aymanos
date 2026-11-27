@@ -1,0 +1,44 @@
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.log li:first-child {
+  padding-top: 0;
+}
+
+.when {
+  font-weight: 700;
+  color: var(--title1);
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+}
+
+.org {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.detail {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+}
+
+@media (max-width: 700px) {
+  .log li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

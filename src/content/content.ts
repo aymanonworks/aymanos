@@ -122,3 +122,43 @@ export const extras = {
   awards: ["Excellency Award — 1st Year, Rajagiri College of Social Sciences"],
   clubs: ["Web Development Club", "Cybersecurity Club", "Robotics Club"],
 };
+
+// DRAFT(ayman): About text, awaiting Ayman's approval. Built only from facts above (profile,
+// languages and experience); nothing new is claimed. Shown in the About me.txt window.
+const languageLine = profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ");
+
+export const about = `Hi, I'm ${profile.name}.
+
+${profile.role} and ${profile.company.title.toLowerCase()} of ${profile.company.name}.
+Based in ${profile.location}.
+
+${profile.summary}
+
+Right now:
+ - building ${profile.company.name}, a two-person tech studio
+ - pitching a website and digital brand identity for a large gym in Kerala
+
+Languages: ${languageLine}
+
+> Open Projects to see my work.`;
+
+// DRAFT(ayman): Recycle Bin jokes, awaiting Ayman's approval. They joke about the site itself,
+// not about Ayman's life, so they make no personal claims.
+export const recycleBin = [
+  {
+    name: "skill-meters.png",
+    note: "Deleted: a percentage can't measure a skill, so this OS just lists them.",
+  },
+  {
+    name: "lorem-ipsum.txt",
+    note: "Deleted: everything on this desktop is real now.",
+  },
+  {
+    name: "carousel.js",
+    note: "Deleted: nobody ever waited for slide 4.",
+  },
+  {
+    name: "under-construction.gif",
+    note: "Deleted: the site shipped instead.",
+  },
+];

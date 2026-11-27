@@ -1,0 +1,22 @@
+.pad {
+  padding: 16px;
+}
+
+.section {
+  margin-top: 16px;
+}
+
+.heading {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--title1);
+}
+
+.list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.list li + li {
+  margin-top: 4px;
+}

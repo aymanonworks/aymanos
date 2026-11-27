@@ -110,6 +110,14 @@ intentional, not broken.
 - Welcome heading is "Hi, I'm Ayman." + `profile.tagline` (the prototype's sample line is not used)
 - Boot screen is skippable by click or any key; under reduced motion it closes immediately
 - Start button is shown in the taskbar but does nothing until step 4
+- Project detail windows are generated from `projects` in content.ts (`src/apps/projectApps.tsx`, ids
+  `project-<id>`, hidden from the desktop). Buttons: "Visit live site" (if `live`), "View code" (if `repo`),
+  "Back to Projects"; links open in a new tab
+- Education app shows the education entries plus certifications, awards and clubs from `extras`.
+  Experience and Education share `LogList`
+- Skills: one tab per group (ARIA tabs, arrow/Home/End keys), skills shown as plain bevelled chips
+- About text is built in content.ts from existing fields (summary, languages, experience) so nothing is duplicated
+- Recycle Bin jokes only joke about the site itself, never claim anything about Ayman's life
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
   `.pixel`, `.desktop-bg`, `.selectable`
@@ -117,7 +125,8 @@ intentional, not broken.
 ## Progress log
 - [x] 1. Scaffold project, tokens, fonts (Nov 27 2026; /styleguide matches the prototype's bevels exactly)
 - [x] 2. Desktop, taskbar, boot screen, window manager (Nov 27 2026; only the Welcome app is registered so far)
-- [ ] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (+ drafts of About / Recycle Bin text for approval)
+- [x] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (Nov 27 2026). About text and Recycle Bin
+  jokes are DRAFTS in content.ts (marked `DRAFT(ayman)`), live but still awaiting Ayman's approval
 - [ ] 4. Start menu, Find (Ctrl/Cmd+K), Terminal
 - [ ] 5. Mobile layout
 - [ ] 6. Mail sending (Resend)
@@ -125,8 +134,7 @@ intentional, not broken.
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
-Step 3: the apps (About, Projects + ProjectDetail, Skills, Experience, Education, Recycle Bin), each added to
-`src/apps/registry.ts` with its icon in `src/os/icons.tsx`. Draft the About text and Recycle Bin jokes for
-Ayman's approval. With several windows open, re-check focus / z-order and inactive title bars (only one app
-existed in step 2, so this wasn't testable). Note: Cache Components is on, so anything reading
+Waiting on Ayman: approve or edit the About and Recycle Bin drafts (`DRAFT(ayman)` in content.ts), and the
+`TODO(ayman)` Maqell Tech one-liner. Then step 4: Start menu (apps, social links, Find, Shut down + "safe to
+close" screen), Ctrl/Cmd+K Find dialog, Terminal. Note: Cache Components is on, so anything reading
 `useSearchParams` (shareable URLs, step 7) must sit inside a `<Suspense>` boundary.

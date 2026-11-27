@@ -1,0 +1,63 @@
+.pad {
+  padding: 16px;
+}
+
+/* Pixel title card. Silkscreen at a fixed multiple of 8px. */
+.shot {
+  min-height: 150px;
+  margin-bottom: 14px;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  font-size: var(--pixel-24);
+  line-height: 1.2;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.name {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 0;
+}
+
+.tag {
+  padding: 2px 8px;
+  font-size: var(--text-small);
+}
+
+.highlights {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.highlights li + li {
+  margin-top: 6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.row a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
