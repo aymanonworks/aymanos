@@ -3,6 +3,9 @@
 Personal portfolio for **Ayman Aqeel Valakundil**, designed as a late-90s desktop operating system.
 Visitors click around the "OS" (desktop icons, windows, Start menu, taskbar) to learn about Ayman.
 Domain: aymanaqeel.dev. Deploy target: Vercel.
+Repo: github.com/aymanonworks/aymanos (public). Vercel project `aymanos` (account aymanonworks) auto-deploys
+every push to `main`; public URL https://aymanos.vercel.app until the domain is connected (step 8). Other
+*.vercel.app aliases and preview URLs sit behind Vercel login (default deployment protection).
 
 ## Visual reference
 `reference/retro-prototype.html` is the approved look and behaviour. Open it in a browser before building UI.
@@ -95,6 +98,7 @@ intentional, not broken.
 - Tahoma fallback (Verdana / system sans on Mac and phones) is accepted
 - Silkscreen: fixed sizes in multiples of 8px only (`--pixel-16/24/32/48/64`), never clamp(). Only weight 700
   is loaded. VT323 is not preloaded (only needed once the terminal opens)
+- GitHub repo lives under the aymanonworks account (where gh and Vercel are signed in), not Aymanvk. Public.
 - Git branch is `main`. `AGENTS.md` (Next.js agent notes, maintained by `next dev`) is kept and committed
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
@@ -108,7 +112,7 @@ intentional, not broken.
 - [ ] 5. Mobile layout
 - [ ] 6. Mail sending (Resend)
 - [ ] 7. Shareable URLs, SEO, Open Graph image
-- [ ] 8. Deploy to Vercel at aymanaqeel.dev
+- [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
 Step 2: desktop, taskbar with clock, boot screen, Zustand window manager + Window component (add `zustand`).
