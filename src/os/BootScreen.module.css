@@ -1,0 +1,78 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: grid;
+  place-items: center;
+  background: var(--screen-bg);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+}
+
+.logo {
+  margin: 0;
+  font-size: var(--pixel-64);
+  background: linear-gradient(90deg, #fff 0 55%, var(--accent) 55%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo sup {
+  font-size: var(--pixel-24);
+  color: var(--title2);
+  -webkit-text-fill-color: var(--title2);
+}
+
+.load {
+  width: 220px;
+  height: 20px;
+  margin: 26px auto 10px;
+  padding: 3px;
+  border: 2px solid #555;
+  display: flex;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.load i {
+  flex: none;
+  width: 14px;
+  background: var(--title2);
+  animation: slide 1.2s steps(14) infinite;
+}
+
+.load i:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.load i:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-50px);
+  }
+  to {
+    transform: translateX(230px);
+  }
+}
+
+.text {
+  margin: 0;
+  color: var(--screen-ink);
+}
+
+@media (max-width: 700px) {
+  .logo {
+    font-size: var(--pixel-48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load i {
+    animation: none;
+  }
+}

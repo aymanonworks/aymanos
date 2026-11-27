@@ -1,0 +1,114 @@
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  max-width: calc(100vw - 8px);
+  max-height: calc(100% - 8px);
+  outline: none;
+}
+
+.win.maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.win[hidden] {
+  display: none;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--titlebar-h);
+  flex: none;
+  padding: 0 3px 0 6px;
+  background: var(--titlebar-inactive);
+  color: var(--titlebar-inactive-ink);
+  cursor: grab;
+  touch-action: none;
+}
+
+.titlebar:active {
+  cursor: grabbing;
+}
+
+.active .titlebar {
+  background: var(--titlebar-active);
+  color: var(--titlebar-active-ink);
+}
+
+.maximized .titlebar {
+  cursor: default;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-ui);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctrl {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  font: 700 11px/1 var(--font-ui);
+  color: #000;
+}
+
+.ctrl:active {
+  border-color: var(--pressed-border);
+  box-shadow: var(--pressed-shadow);
+}
+
+.ctrl:focus-visible {
+  outline-offset: -4px;
+}
+
+.body {
+  flex: 1;
+  overflow: auto;
+  margin-top: 3px;
+}
+
+/* Phones: every window is full-screen, no dragging, no maximize. Full mobile pass is step 5. */
+@media (max-width: 700px) {
+  .win {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .titlebar {
+    height: var(--titlebar-h-mobile);
+    cursor: default;
+  }
+  .ctrl {
+    width: 30px;
+    height: 26px;
+  }
+  .maxBtn {
+    display: none;
+  }
+}

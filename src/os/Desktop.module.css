@@ -1,0 +1,79 @@
+.desk {
+  position: fixed;
+  inset: 0 0 var(--taskbar-h) 0;
+  overflow: hidden;
+}
+
+.mark {
+  position: absolute;
+  right: 4vw;
+  bottom: 5vh;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+
+.mark b {
+  display: block;
+  font-weight: 700;
+  font-size: var(--pixel-64);
+  letter-spacing: -1px;
+}
+
+.mark span {
+  font: 15px var(--font-ui);
+}
+
+.icons {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 86px);
+  gap: 4px;
+  height: calc(100% - 20px);
+}
+
+.icon {
+  width: 82px;
+  padding: 6px 2px;
+  border: 1px dotted transparent;
+  background: none;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.iconImg {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.35));
+}
+
+.icon span {
+  font-size: var(--text-small);
+  padding: 0 3px;
+  line-height: 1.2;
+}
+
+.icon:focus-visible,
+.selected {
+  outline: none;
+  border-color: #fff;
+}
+
+.selected span {
+  background: var(--title1);
+}
+
+@media (max-width: 700px) {
+  .mark b {
+    font-size: var(--pixel-32);
+  }
+}

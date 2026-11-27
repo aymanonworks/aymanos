@@ -1,0 +1,91 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--taskbar-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-width: 2px 0 0;
+  z-index: var(--z-taskbar);
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 10px;
+  font-weight: 700;
+  flex: none;
+}
+
+.startLogo {
+  width: 18px;
+  height: 18px;
+}
+
+.tasks {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 160px;
+  height: 30px;
+  padding: 0 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.task span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task:active {
+  border-color: var(--pressed-border);
+  box-shadow: var(--pressed-shadow);
+}
+
+.taskIcon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-on);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #888;
+}
+
+@media (max-width: 700px) {
+  .task {
+    width: auto;
+    max-width: 120px;
+  }
+}
