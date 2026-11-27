@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AymanOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, nostalgic, confident — a person showing off their craft
+   IDEA: a late-90s desktop OS that is the person; every app is a section of the portfolio
+   PICTURE: the desktop itself, with the welcome window open on boot
+   COLOUR and TYPE: deep green desktop, grey bevelled chrome, green title bars, one hot coral accent; Tahoma-style UI, Silkscreen for the OS wordmark, VT323 for the terminal
+   LAYOUT: icons down the left, windows float, taskbar along the bottom; phones get a full-screen app view */
+:root{--desk:#1f5e52;--desk2:#17483f;--chrome:#c6c6c6;--hi:#fff;--lo:#7b7b7b;--dk:#1b1b1b;--title1:#0d4a3d;--title2:#2a9479;--accent:#ff6b4a;--ink:#111;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font:13px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;color:var(--ink);background:var(--desk);user-select:none;-webkit-user-select:none}
+button,input,textarea{font:inherit;color:inherit}
+#desk{position:fixed;inset:0 0 40px 0;background:
+ radial-gradient(1200px 700px at 70% 30%,#2b7a6a 0,transparent 70%),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),var(--desk)}
+.mark{position:absolute;right:4vw;bottom:5vh;text-align:right;color:rgba(255,255,255,.13);pointer-events:none}
+.mark b{display:block;font:700 clamp(34px,6vw,68px)/1 Silkscreen,monospace;letter-spacing:-1px}
+.mark span{font-size:15px}
+/* icons */
+#icons{position:absolute;top:10px;left:8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,86px);gap:4px;height:calc(100% - 20px)}
+.ico{width:82px;padding:6px 2px;border:1px dotted transparent;background:none;color:#fff;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:1px 1px 0 #000}
+.ico svg{width:38px;height:38px;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35))}
+.ico span{font-size:12px;padding:0 3px;line-height:1.2}
+.ico:focus-visible,.ico.sel{outline:none;border-color:#fff}
+.ico.sel span{background:var(--title1)}
+/* bevels */
+.bev{background:var(--chrome);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #e8e8e8}
+.sunk{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px 0 var(--dk)}
+.btn{min-height:30px;padding:4px 14px;cursor:pointer}
+.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px 0 var(--lo)}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.btn.primary{font-weight:700}
+/* windows */
+.win{position:absolute;display:flex;flex-direction:column;padding:3px;max-width:calc(100vw - 8px);max-height:calc(100% - 8px)}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;max-height:100%}
+.win.min{display:none}
+.tb{display:flex;align-items:center;gap:6px;height:24px;padding:0 3px 0 6px;color:#fff;font-weight:700;background:linear-gradient(90deg,var(--title1),var(--title2));cursor:grab;touch-action:none}
+.win:not(.front) .tb{background:linear-gradient(90deg,#7d7d7d,#b0b0b0);color:#e4e4e4}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb svg{width:16px;height:16px;flex:none}
+.tb button{width:20px;height:18px;padding:0;display:grid;place-items:center;cursor:pointer;font:700 11px/1 Tahoma,sans-serif;color:#000}
+.body{flex:1;overflow:auto;margin-top:3px;user-select:text;-webkit-user-select:text}
+.pad{padding:16px}
+/* welcome */
+.hero{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.avatar{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#2a9479,#0d4a3d)}
+.avatar b{font:700 46px Silkscreen,monospace;color:#fff;text-shadow:3px 3px 0 var(--accent)}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,3vw,28px);line-height:1.1;text-wrap:balance}
+.status{display:flex;gap:7px;align-items:center;color:#333;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 2px #fff,0 0 0 3px #888;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.tip{color:#555;font-size:12px;margin-top:14px}
+.sample{font-size:12px;color:#6a6a6a;margin-top:8px}
+/* notepad */
+.menu{display:flex;gap:14px;padding:2px 8px;font-size:12px}
+.note{white-space:pre-wrap;font:14px/1.6 "Courier New",monospace;padding:12px 14px;min-height:100%}
+/* folder */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:12px}
+.file{background:none;border:1px dotted transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;text-align:center}
+.file:hover,.file:focus-visible{border-color:#000;outline:none;background:#e6f3ef}
+.file svg{width:40px;height:40px}
+.statusbar{display:flex;gap:4px;margin-top:3px;font-size:12px}
+.statusbar>div{padding:2px 8px}
+/* project detail */
+.proj h2{margin:0 0 4px;font-size:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{padding:2px 8px;font-size:12px}
+.shot{height:150px;margin-bottom:14px;display:grid;place-items:center;color:#fff;font:700 22px Silkscreen,monospace}
+/* skills */
+.tabs{display:flex;gap:2px;padding:0 6px;margin-bottom:-2px;position:relative;z-index:1}
+.tabs button{padding:4px 12px;border-bottom:none;cursor:pointer}
+.tabs button[aria-selected=true]{padding-bottom:6px;margin-top:-2px;font-weight:700}
+.panel{padding:16px}
+.sk{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;margin:8px 0}
+.meter{height:18px;padding:2px}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--title1) 0 10px,transparent 10px 12px)}
+.sk em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+/* experience */
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #d5d5d5}
+.log time{font-weight:700;color:var(--title1);white-space:nowrap}
+.log h3{margin:0;font-size:14px}
+.log p{margin:3px 0 0;color:#333}
+/* terminal */
+.term{background:#0c120f;color:#8ff0c4;font:19px/1.25 VT323,monospace;padding:10px 12px;min-height:100%;cursor:text}
+.term .in{display:flex;gap:8px}
+.term input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;caret-color:var(--accent)}
+.term .p{color:var(--accent)}
+.term pre{margin:0;font:inherit;white-space:pre-wrap}
+/* mail */
+.mail label{display:block;font-weight:700;margin:10px 0 4px}
+.mail input,.mail textarea{width:100%;padding:6px 8px;font-size:16px;border-radius:0}
+.mail textarea{min-height:120px;resize:vertical}
+.mail input:focus,.mail textarea:focus{outline:2px solid var(--title2);outline-offset:1px}
+.ok{margin-top:10px;padding:8px 10px;background:#fff7d6;border:1px solid #d6b84a;display:none}
+/* taskbar */
+#bar{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:6px;padding:4px;z-index:9999;border-width:2px 0 0}
+#start{display:flex;align-items:center;gap:6px;font-weight:700;height:30px;padding:0 10px}
+#start svg{width:18px;height:18px}
+#tasks{flex:1;display:flex;gap:4px;overflow:hidden}
+.task{display:flex;align-items:center;gap:6px;width:160px;height:30px;padding:0 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task svg{width:16px;height:16px;flex:none}
+.task.on{font-weight:700;border-color:var(--dk) var(--hi) var(--hi) var(--dk);background:repeating-conic-gradient(#ddd 0 25%,#c6c6c6 0 50%) 0 0/2px 2px}
+#tray{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;white-space:nowrap}
+/* start menu */
+#menu{position:fixed;left:4px;bottom:42px;width:250px;display:none;z-index:10000;padding:3px}
+#menu.open{display:flex}
+#menu .side{width:30px;background:linear-gradient(0deg,var(--title1),var(--title2));color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font:700 15px Silkscreen,monospace;padding:8px 4px;display:flex;align-items:center}
+#menu .side em{font-style:normal;color:var(--accent)}
+#menu ul{list-style:none;margin:0;padding:2px;flex:1}
+#menu li button,#menu li a{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:4px 10px;background:none;border:0;text-align:left;cursor:pointer;color:inherit;text-decoration:none}
+#menu li button:hover,#menu li a:hover,#menu li button:focus-visible,#menu li a:focus-visible{background:var(--title1);color:#fff;outline:none}
+#menu li svg{width:22px;height:22px;flex:none}
+#menu kbd{margin-left:auto;font:11px Tahoma,sans-serif;opacity:.7}
+#menu hr{border:0;border-top:1px solid var(--lo);border-bottom:1px solid #fff;margin:3px 2px}
+/* find */
+#find{position:fixed;inset:0;display:none;place-items:start center;padding-top:14vh;background:rgba(0,0,0,.25);z-index:20000}
+#find.open{display:grid}
+#find .bev{width:min(440px,92vw);padding:3px}
+#find input{width:100%;padding:8px;font-size:16px}
+#find ul{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto}
+#find li button{width:100%;text-align:left;padding:8px 10px;background:none;border:0;cursor:pointer;display:flex;gap:10px;align-items:center}
+#find li svg{width:20px;height:20px}
+#find li button.act,#find li button:hover{background:var(--title1);color:#fff}
+/* boot + shutdown */
+.screen{position:fixed;inset:0;z-index:30000;display:grid;place-items:center;background:#000;color:#fff;text-align:center}
+.screen h2{margin:0;font:700 clamp(36px,7vw,64px)/1 Silkscreen,monospace;background:linear-gradient(90deg,#fff 0 55%,var(--accent) 55%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.screen h2 sup{font-size:.35em;color:#2a9479;-webkit-text-fill-color:#2a9479}
+.load{width:220px;height:20px;margin:26px auto 10px;padding:3px;border:2px solid #555;display:flex;gap:3px;overflow:hidden}
+.load i{flex:none;width:14px;background:var(--title2);animation:slide 1.2s steps(14) infinite}
+.load i:nth-child(2){animation-delay:.08s}.load i:nth-child(3){animation-delay:.16s}
+@keyframes slide{from{transform:translateX(-50px)}to{transform:translateX(230px)}}
+.screen p{color:#9a9a9a;margin:0}
+#off{display:none;cursor:pointer;background:#000}
+#off p{font:22px VT323,monospace;color:#ff9a3c}
+@media (prefers-reduced-motion:reduce){.load i{animation:none}}
+/* phones: full-screen apps, icon grid */
+@media (max-width:700px){
+ #icons{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;height:auto;right:8px;top:16px;gap:12px 4px}
+ .ico{width:auto}
+ .win{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%}
+ .tb{height:34px;cursor:default}.tb button{width:30px;height:26px}.tb .mx{display:none}
+ .hero{grid-template-columns:1fr}.avatar{aspect-ratio:auto;height:120px}
+ .task{width:auto;max-width:120px}#tray .find{display:none}
+ .sk{grid-template-columns:90px 1fr 36px}
+ .log li{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div id="desk">
+  <div class="mark"><b>Ayman Aqeel</b><span>Developer &amp; co-founder, Maqell Tech</span></div>
+  <div id="icons"></div>
+</div>
+
+<div id="bar" class="bev">
+  <button id="start" class="bev btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 18 18"><rect x="1" y="1" width="7" height="7" fill="#ff6b4a"/><rect x="10" y="1" width="7" height="7" fill="#2a9479"/><rect x="1" y="10" width="7" height="7" fill="#f2c94c"/><rect x="10" y="10" width="7" height="7" fill="#3b82c4"/></svg>Start</button>
+  <div id="tasks"></div>
+  <button class="bev btn find" id="findBtn" style="height:30px">Find</button>
+  <div id="tray" class="sunk" style="background:var(--chrome)"><span class="dot"></span><span id="clock"></span></div>
+</div>
+
+<div id="menu" class="bev" role="menu">
+  <div class="side">Ayman<em>OS</em></div>
+  <ul id="menuList"></ul>
+</div>
+
+<div id="find" role="dialog" aria-label="Find">
+  <div class="bev"><div class="tb"><span class="t">Find anything</span></div>
+    <div style="padding:8px"><input id="q" class="sunk" placeholder="Type an app, project or skill…" autocomplete="off"><ul id="res"></ul></div>
+  </div>
+</div>
+
+<div class="screen" id="boot"><div><h2>Ayman<span>OS</span><sup>26</sup></h2><div class="load"><i></i><i></i><i></i></div><p>Starting up…</p></div></div>
+<div class="screen" id="off"><div><p>It's now safe to close this tab.</p><p style="font-size:16px;color:#777;margin-top:12px">(or click anywhere to boot again)</p></div></div>
+
+<script>
+{
+/* ---------- sample content: swap with real details ---------- */
+const ME={name:'Ayman Aqeel',role:'Full-stack developer & co-founder of Maqell Tech',where:'India',email:'hello@ayman.dev',
+ links:[['GitHub','https://github.com/'],['LinkedIn','https://www.linkedin.com/'],['Instagram','https://www.instagram.com/']]};
+const PROJECTS=[
+ {id:'p1',name:'BXB Website',kind:'Client work · Maqell Tech',col:'#c0392b',stack:['Next.js','Tailwind','Vercel'],desc:'Website and digital brand identity for a fitness studio: class schedule, membership plans and a bold, high-energy visual system.',link:'#'},
+ {id:'p2',name:'AymanOS',kind:'Personal',col:'#0d4a3d',stack:['React','Vite','Zustand'],desc:'This portfolio. A tiny desktop OS in the browser with draggable windows, a terminal and a Ctrl+K finder.',link:'#'},
+ {id:'p3',name:'Ledgerly',kind:'Side project',col:'#3b5fc4',stack:['React Native','Supabase'],desc:'A simple shared expense tracker for flatmates, with recurring bills and settle-up reminders.',link:'#'},
+ {id:'p4',name:'Menu Snap',kind:'Hackathon',col:'#d68910',stack:['Python','FastAPI','OpenAI'],desc:'Photograph a restaurant menu and get it translated, with dishes explained and allergens flagged.',link:'#'}];
+const SKILLS={Frontend:[['React / Next.js',90],['TypeScript',82],['CSS & animation',88],['Figma',70]],Backend:[['Node.js',80],['Supabase / Postgres',72],['Python',65],['REST & GraphQL',75]],Other:[['Brand identity',68],['Deploys (Vercel)',85],['Client calls',78],['Chai consumption',100]]};
+const EXP=[['2025 – now','Co-founder, Maqell Tech','Running a two-person studio building websites and brand identities for local businesses.'],['2024 – 2025','Freelance web developer','Landing pages, dashboards and small apps for early-stage clients.'],['2023','Frontend intern, Example Labs','Shipped UI components for an internal analytics dashboard.'],['2020 – 2024','B.Tech, Computer Science','Example University.']];
+const ABOUT=`Hi, I'm ${ME.name}.
+
+I'm a ${ME.role}.
+I like building things that feel good to click — interfaces with
+a bit of personality, like this one.
+
+Right now:
+ - building client sites at Maqell Tech
+ - learning more about motion design
+ - looking for interesting projects
+
+Outside the screen: football, long drives, too much chai.
+
+> Open Projects to see my work, or Mail to say hi.`;
+
+/* ---------- icons ---------- */
+const I={
+ pc:'<svg viewBox="0 0 40 40"><rect x="5" y="6" width="30" height="21" fill="#ddd" stroke="#222"/><rect x="8" y="9" width="24" height="15" fill="#2a9479"/><path d="M11 12h10M11 15h6" stroke="#fff" stroke-width="2"/><rect x="12" y="29" width="16" height="4" fill="#bbb" stroke="#222"/></svg>',
+ folder:'<svg viewBox="0 0 40 40"><path d="M3 9h13l3 3h18v21H3z" fill="#e8b93a" stroke="#6b4e00"/><path d="M3 15h34v18H3z" fill="#f6d365" stroke="#6b4e00"/></svg>',
+ txt:'<svg viewBox="0 0 40 40"><path d="M8 3h18l7 7v27H8z" fill="#fff" stroke="#222"/><path d="M26 3v7h7" fill="#ddd" stroke="#222"/><path d="M12 15h16M12 19h16M12 23h16M12 27h10" stroke="#555"/></svg>',
+ log:'<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="26" fill="#fff" stroke="#222"/><rect x="4" y="7" width="32" height="6" fill="#0d4a3d"/><path d="M9 18h6M9 23h6M9 28h6M18 18h13M18 23h13M18 28h9" stroke="#555" stroke-width="2"/></svg>',
+ skills:'<svg viewBox="0 0 40 40"><rect x="5" y="5" width="13" height="13" fill="#ff6b4a" stroke="#222"/><rect x="22" y="5" width="13" height="13" fill="#2a9479" stroke="#222"/><rect x="5" y="22" width="13" height="13" fill="#f2c94c" stroke="#222"/><rect x="22" y="22" width="13" height="13" fill="#3b82c4" stroke="#222"/></svg>',
+ term:'<svg viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="28" fill="#0c120f" stroke="#222"/><path d="M8 14l6 5-6 5" stroke="#8ff0c4" stroke-width="2.5" fill="none"/><path d="M17 26h10" stroke="#ff6b4a" stroke-width="2.5"/></svg>',
+ mail:'<svg viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="22" fill="#fff" stroke="#222"/><path d="M4 9l16 13 16-13" fill="none" stroke="#c0392b" stroke-width="2"/></svg>',
+ bin:'<svg viewBox="0 0 40 40"><path d="M10 11h20l-2 24H12z" fill="#cfd8dc" stroke="#222"/><rect x="8" y="7" width="24" height="4" fill="#b0bec5" stroke="#222"/><path d="M16 15v16M20 15v16M24 15v16" stroke="#78909c"/></svg>',
+ link:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#3b82c4" stroke="#222"/><path d="M5 20h30M20 5c-6 8-6 22 0 30M20 5c6 8 6 22 0 30" stroke="#fff" fill="none"/></svg>',
+ power:'<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="13" fill="none" stroke="#c0392b" stroke-width="4"/><path d="M20 5v15" stroke="#c0392b" stroke-width="4"/></svg>',
+ find:'<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="#e3f2fd" stroke="#222" stroke-width="3"/><path d="M25 25l9 9" stroke="#222" stroke-width="4"/></svg>',
+ file:c=>`<svg viewBox="0 0 40 40"><path d="M8 3h18l7 7v27H8z" fill="#fff" stroke="#222"/><rect x="12" y="14" width="17" height="13" fill="${c}"/></svg>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- apps ---------- */
+const APPS={
+ welcome:{title:'Welcome — '+ME.name,label:'Ayman.exe',icon:I.pc,w:520,h:330,html:()=>`<div class="pad"><div class="hero">
+   <div class="avatar sunk"><b>AA</b></div>
+   <div><h1>Hi, I'm Ayman.<br>I build websites with personality.</h1>
+   <div class="status"><span class="dot"></span>${esc(ME.role)} · open to projects · ${esc(ME.where)}</div>
+   <div class="row"><button class="bev btn primary" data-open="projects">Browse projects</button><button class="bev btn" data-open="mail">Write me</button><button class="bev btn" data-open="terminal">Open terminal</button></div>
+   <div class="tip">Tip: drag windows by their title bar · Ctrl+K finds anything</div>
+   <div class="sample">Sample content: replace with your real details.</div></div></div></div>`},
+ about:{title:'about-me.txt — Notepad',label:'About me.txt',icon:I.txt,w:480,h:420,html:()=>`<div style="display:flex;flex-direction:column;height:100%"><div class="menu"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div><div class="sunk" style="flex:1;overflow:auto"><div class="note">${esc(ABOUT)}</div></div></div>`},
+ projects:{title:'C:\\Ayman\\Projects',label:'Projects',icon:I.folder,w:540,h:330,html:()=>`<div style="display:flex;flex-direction:column;height:100%"><div class="sunk" style="flex:1;overflow:auto"><div class="files">${PROJECTS.map(p=>`<button class="file" data-open="${p.id}">${I.file(p.col)}<span>${esc(p.name)}</span></button>`).join('')}</div></div><div class="statusbar"><div class="sunk" style="background:var(--chrome)">${PROJECTS.length} object(s)</div><div class="sunk" style="background:var(--chrome);flex:1">Double-click is optional. One click opens.</div></div></div>`},
+ skills:{title:'System Properties — Skills',label:'Skills',icon:I.skills,w:470,h:380,html:()=>{const k=Object.keys(SKILLS);return `<div style="padding:8px 6px"><div class="tabs" role="tablist">${k.map((t,i)=>`<button class="bev" role="tab" aria-selected="${i==0}" data-tab="${t}">${t}</button>`).join('')}</div><div class="bev panel" id="skp">${skillRows(k[0])}</div></div>`}},
+ experience:{title:'experience.log',label:'Experience',icon:I.log,w:520,h:400,html:()=>`<div class="pad"><ul class="log">${EXP.map(e=>`<li><time>${esc(e[0])}</time><div><h3>${esc(e[1])}</h3><p>${esc(e[2])}</p></div></li>`).join('')}</ul></div>`},
+ terminal:{title:'ayman@os: ~',label:'Terminal',icon:I.term,w:560,h:340,html:()=>`<div class="term" id="term"><pre id="tout">AymanOS terminal. Type 'help' to see commands.\n</pre><div class="in"><span class="p">ayman@os:~$</span><input id="tin" aria-label="Terminal input" spellcheck="false" autocomplete="off"></div></div>`},
+ mail:{title:'New message',label:'Mail',icon:I.mail,w:460,h:430,html:()=>`<form class="pad mail" id="mailf"><div class="sunk" style="padding:6px 8px;background:#f3f3f3">To: ${esc(ME.email)}</div><label for="mfrom">Your email</label><input id="mfrom" type="email" required class="sunk"><label for="mmsg">Message</label><textarea id="mmsg" required class="sunk" placeholder="Tell me about your project…"></textarea><div class="row" style="margin-top:12px"><button class="bev btn primary" type="submit">Send</button></div><div class="ok" id="mok">Sample only: this form isn't connected yet, so nothing was sent. In the real site it will deliver to your inbox.</div></form>`},
+ bin:{title:'Recycle Bin',label:'Recycle Bin',icon:I.bin,w:380,h:240,html:()=>`<div class="pad"><p style="margin-top:0"><b>old-portfolio-v1.html</b><br>Deleted: it had a carousel. Nobody needed to see that.</p><p><b>side-project-ideas (47).txt</b><br>Deleted: 46 of them were the same idea.</p></div>`}
+};
+PROJECTS.forEach(p=>APPS[p.id]={title:p.name,label:p.name,icon:I.file(p.col),w:500,h:420,hidden:true,html:()=>`<div class="pad proj"><div class="shot sunk" style="background:${p.col}">${esc(p.name)}</div><h2>${esc(p.name)}</h2><div style="color:#555">${esc(p.kind)}</div><div class="tags">${p.stack.map(s=>`<span class="tag bev">${esc(s)}</span>`).join('')}</div><p>${esc(p.desc)}</p><div class="row"><a class="bev btn primary" style="text-decoration:none;color:#000;display:inline-flex;align-items:center" href="${esc(p.link)}">Visit live site</a><button class="bev btn" data-open="projects">Back to Projects</button></div><div class="sample">Sample project.</div></div>`});
+function skillRows(t){return SKILLS[t].map(([n,v])=>`<div class="sk"><span>${esc(n)}</span><div class="meter sunk"><i style="width:${v}%"></i></div><em>${v}%</em></div>`).join('')}
+
+/* ---------- window manager ---------- */
+const desk=document.getElementById('desk'),tasks=document.getElementById('tasks');
+const wins={};let z=10,cascade=0;
+const mobile=()=>innerWidth<=700;
+function openApp(id){
+  const a=APPS[id];if(!a)return;
+  closeMenu();
+  if(wins[id]){wins[id].classList.remove('min');focus(id);return}
+  const w=document.createElement('div');w.className='win bev';w.dataset.id=id;
+  const W=Math.min(a.w,innerWidth-16),H=Math.min(a.h,innerHeight-60);
+  const x=Math.max(4,Math.min(innerWidth-W-4,(innerWidth-W)/2-60+cascade*28)),y=Math.max(4,Math.min(innerHeight-H-48,70+cascade*26));
+  cascade=(cascade+1)%6;
+  Object.assign(w.style,{width:W+'px',height:H+'px',left:x+'px',top:y+'px'});
+  w.innerHTML=`<div class="tb">${a.icon}<span class="t">${esc(a.title)}</span><button class="bev mn" aria-label="Minimize">_</button><button class="bev mx" aria-label="Maximize">□</button><button class="bev cl" aria-label="Close">✕</button></div><div class="body ${id==='terminal'||id==='about'||id==='projects'?'':'bodybg'}">${a.html()}</div>`;
+  desk.appendChild(w);wins[id]=w;
+  const t=document.createElement('button');t.className='task bev';t.dataset.id=id;t.innerHTML=a.icon+'<span>'+esc(a.label)+'</span>';tasks.appendChild(t);
+  w.addEventListener('pointerdown',()=>focus(id));
+  w.querySelector('.cl').onclick=e=>{e.stopPropagation();closeWin(id)};
+  w.querySelector('.mn').onclick=e=>{e.stopPropagation();w.classList.add('min');w.classList.remove('front');syncTasks()};
+  w.querySelector('.mx').onclick=()=>w.classList.toggle('max');
+  w.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button')&&!mobile())w.classList.toggle('max')});
+  drag(w);
+  if(id==='terminal')initTerm(w);
+  if(id==='mail')w.querySelector('#mailf').onsubmit=e=>{e.preventDefault();w.querySelector('#mok').style.display='block'};
+  focus(id);
+}
+function closeWin(id){wins[id]?.remove();delete wins[id];tasks.querySelector(`[data-id="${id}"]`)?.remove();const rest=Object.keys(wins).filter(k=>!wins[k].classList.contains('min'));if(rest.length)focus(rest.sort((a,b)=>wins[b].style.zIndex-wins[a].style.zIndex)[0])}
+function focus(id){for(const k in wins)wins[k].classList.toggle('front',k===id);wins[id].style.zIndex=++z;syncTasks()}
+function syncTasks(){tasks.querySelectorAll('.task').forEach(t=>{const w=wins[t.dataset.id];t.classList.toggle('on',!!w&&w.classList.contains('front')&&!w.classList.contains('min'))})}
+tasks.addEventListener('click',e=>{const t=e.target.closest('.task');if(!t)return;const w=wins[t.dataset.id];
+  if(w.classList.contains('min')){w.classList.remove('min');focus(t.dataset.id)}else if(w.classList.contains('front')){w.classList.add('min');w.classList.remove('front');syncTasks()}else focus(t.dataset.id)});
+function drag(w){const tb=w.querySelector('.tb');let sx,sy,ox,oy,on=false;
+  tb.addEventListener('pointerdown',e=>{if(e.target.closest('button')||mobile()||w.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing'});
+  tb.addEventListener('pointermove',e=>{if(!on)return;w.style.left=Math.max(-w.offsetWidth+80,Math.min(innerWidth-80,ox+e.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(desk.clientHeight-30,oy+e.clientY-sy))+'px'});
+  tb.addEventListener('pointerup',()=>{on=false;tb.style.cursor=''})}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openApp(o.dataset.open)}
+  const tab=e.target.closest('[data-tab]');if(tab){tab.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===tab));tab.closest('.body').querySelector('#skp').innerHTML=skillRows(tab.dataset.tab)}});
+
+/* ---------- desktop icons ---------- */
+const order=['welcome','projects','about','experience','skills','terminal','mail','bin'];
+const icons=document.getElementById('icons');
+icons.innerHTML=order.map(id=>`<button class="ico" data-app="${id}">${APPS[id].icon}<span>${esc(APPS[id].label)}</span></button>`).join('');
+icons.addEventListener('click',e=>{const b=e.target.closest('.ico');if(!b)return;icons.querySelectorAll('.ico').forEach(i=>i.classList.toggle('sel',i===b));openApp(b.dataset.app)});
+
+/* ---------- start menu ---------- */
+const menu=document.getElementById('menu'),start=document.getElementById('start');
+document.getElementById('menuList').innerHTML=
+ ['about','projects','experience','skills','terminal','mail'].map(id=>`<li><button data-open="${id}">${APPS[id].icon}${esc(APPS[id].label)}</button></li>`).join('')+'<hr>'+
+ ME.links.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${I.link}${esc(n)}</a></li>`).join('')+'<hr>'+
+ `<li><button id="mFind">${I.find}Find…<kbd>Ctrl+K</kbd></button></li><li><button id="mOff">${I.power}Shut down…</button></li>`;
+function closeMenu(){menu.classList.remove('open');start.setAttribute('aria-expanded','false')}
+start.onclick=e=>{e.stopPropagation();const o=menu.classList.toggle('open');start.setAttribute('aria-expanded',o)};
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&e.target!==start&&!start.contains(e.target))closeMenu()});
+document.getElementById('mOff').onclick=()=>{closeMenu();document.getElementById('off').style.display='grid'};
+document.getElementById('off').onclick=()=>{document.getElementById('off').style.display='none';Object.keys(wins).forEach(closeWin);boot()};
+
+/* ---------- find (Ctrl+K) ---------- */
+const find=document.getElementById('find'),q=document.getElementById('q'),res=document.getElementById('res');
+const index=[...order.map(id=>({id,name:APPS[id].label,icon:APPS[id].icon,kw:id})),...PROJECTS.map(p=>({id:p.id,name:p.name,icon:I.file(p.col),kw:p.stack.join(' ')+' '+p.kind})),...Object.entries(SKILLS).flatMap(([t,l])=>l.map(([n])=>({id:'skills',name:n+' (skill)',icon:I.skills,kw:t})))];
+let hits=[],act=0;
+function renderFind(){const s=q.value.trim().toLowerCase();hits=index.filter(x=>!s||(x.name+' '+x.kw).toLowerCase().includes(s)).slice(0,8);act=0;drawHits()}
+function drawHits(){res.innerHTML=hits.length?hits.map((h,i)=>`<li><button class="${i===act?'act':''}" data-i="${i}">${h.icon}${esc(h.name)}</button></li>`).join(''):'<li style="padding:8px 10px;color:#555">No matches.</li>'}
+function openFind(){closeMenu();find.classList.add('open');q.value='';renderFind();q.focus()}
+function closeFind(){find.classList.remove('open')}
+q.addEventListener('input',renderFind);
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(hits.length-1,act+1);drawHits();e.preventDefault()}if(e.key==='ArrowUp'){act=Math.max(0,act-1);drawHits();e.preventDefault()}if(e.key==='Enter'&&hits[act]){closeFind();openApp(hits[act].id)}});
+res.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){closeFind();openApp(hits[b.dataset.i].id)}});
+find.addEventListener('pointerdown',e=>{if(e.target===find)closeFind()});
+document.getElementById('findBtn').onclick=openFind;document.getElementById('mFind').onclick=openFind;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find.classList.contains('open')?closeFind():openFind()}if(e.key==='Escape'){closeFind();closeMenu()}});
+
+/* ---------- terminal ---------- */
+function initTerm(w){const out=w.querySelector('#tout'),inp=w.querySelector('#tin');
+  w.querySelector('#term').addEventListener('click',()=>inp.focus());setTimeout(()=>inp.focus(),50);
+  const hist=[];let hi=0;
+  const cmds={
+   help:()=>'Commands:\n  whoami      who is this\n  ls          list apps\n  open <app>  open an app (e.g. open projects)\n  projects    list projects\n  skills      top skills\n  contact     how to reach me\n  date        current time\n  clear       clear screen\n  shutdown    turn off AymanOS',
+   whoami:()=>`${ME.name}\n${ME.role}\nBased in ${ME.where}`,
+   ls:()=>order.map(id=>id).join('  '),
+   projects:()=>PROJECTS.map(p=>`- ${p.name.padEnd(14)} ${p.stack.join(', ')}`).join('\n')+"\n\nType 'open projects' to browse.",
+   skills:()=>Object.values(SKILLS).flat().sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,v])=>`${n.padEnd(20)} ${'█'.repeat(Math.round(v/10))}${'░'.repeat(10-Math.round(v/10))}`).join('\n'),
+   contact:()=>`email  ${ME.email}\n`+ME.links.map(([n,u])=>`${n.toLowerCase().padEnd(6)} ${u}`).join('\n'),
+   date:()=>new Date().toString(),
+   sudo:a=>a.join(' ')==='hire-me'?'Permission granted. Opening Mail…':'Nice try.',
+   shutdown:()=>{setTimeout(()=>document.getElementById('mOff').click(),400);return 'Shutting down…'}
+  };
+  inp.addEventListener('keydown',e=>{
+   if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi]||'';e.preventDefault();return}
+   if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();return}
+   if(e.key!=='Enter')return;
+   const raw=inp.value.trim();inp.value='';hist.push(raw);hi=hist.length;
+   const [c,...args]=raw.split(/\s+/);let r='';
+   if(!c){out.textContent+='\n';return}
+   if(c==='clear'){out.textContent='';return}
+   if(c==='open'){const t=(args[0]||'').toLowerCase();const id=order.find(k=>k===t||APPS[k].label.toLowerCase().startsWith(t));r=id?`Opening ${APPS[id].label}…`:`No app called '${args[0]||''}'. Try 'ls'.`;if(id)setTimeout(()=>openApp(id),150)}
+   else if(cmds[c.toLowerCase()]){r=cmds[c.toLowerCase()](args);if(c==='sudo'&&args.join(' ')==='hire-me')setTimeout(()=>openApp('mail'),300)}
+   else r=`command not found: ${c}. Type 'help'.`;
+   out.textContent+=`ayman@os:~$ ${raw}\n${r}\n\n`;w.querySelector('.body').scrollTop=1e6});
+}
+
+/* ---------- clock + boot ---------- */
+const clock=document.getElementById('clock');
+const tick=()=>clock.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});tick();setInterval(tick,15000);
+function boot(){const b=document.getElementById('boot');b.style.display='grid';setTimeout(()=>{b.style.display='none';openApp('welcome')},matchMedia('(prefers-reduced-motion: reduce)').matches?300:1800)}
+boot();
+}
+</script>
+</body>
+</html>

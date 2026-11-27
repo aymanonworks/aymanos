@@ -1,0 +1,215 @@
+/*
+ * AymanOS global styles: design tokens, base styles and bevel utilities.
+ * Values come from reference/retro-prototype.html. Where a prototype colour failed
+ * WCAG AA it was nudged to the closest passing value (noted inline).
+ * Component styles live in CSS Modules next to each component.
+ */
+
+:root {
+  /* Desktop */
+  --desk: #1f5e52;
+  --desk-glow: #2b7a6a;
+  --desk-scanline: rgba(0, 0, 0, 0.06);
+
+  /* Chrome + bevel edges */
+  --chrome: #c6c6c6;
+  --hi: #fff;
+  --hi-soft: #e8e8e8;
+  --lo: #7b7b7b;
+  --dk: #1b1b1b;
+  --field: #fff;
+
+  /* Brand */
+  --title1: #0d4a3d;
+  --title2: #2a9479; /* decorative accents (loader, logo, avatar). Not behind text. */
+  --title2-text: #248068; /* AA: gradient end behind white title text (prototype #2a9479 was 3.7:1) */
+  --accent: #ff6b4a;
+  --logo-red: #ff6b4a;
+  --logo-green: #2a9479;
+  --logo-yellow: #f2c94c;
+  --logo-blue: #3b82c4;
+  --danger: #c0392b;
+
+  /* Title bars */
+  --titlebar-active: linear-gradient(90deg, var(--title1), var(--title2-text));
+  --titlebar-active-ink: #fff;
+  /* AA: prototype was #e4e4e4 on #7d7d7d→#b0b0b0 (1.7–3.2:1) */
+  --titlebar-inactive: linear-gradient(90deg, #5e5e5e, #767676);
+  --titlebar-inactive-ink: #fff;
+
+  /* Text */
+  --ink: #111;
+  --ink-2: #333;
+  --muted: #505050; /* AA: prototype #555 / #6a6a6a on chrome were 4.4 / 3.2:1 */
+  --rule: #d5d5d5;
+  --hover-tint: #e6f3ef;
+  --notice-bg: #fff7d6;
+  --notice-border: #d6b84a;
+  --status-on: #2ecc71;
+
+  /* Terminal + system screens */
+  --term-bg: #0c120f;
+  --term-ink: #8ff0c4;
+  --term-input: #fff;
+  --screen-bg: #000;
+  --screen-ink: #9a9a9a;
+  --screen-warn: #ff9a3c;
+
+  /* Type. --font-silkscreen / --font-vt323 are set by next/font in layout.tsx */
+  --font-ui: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --font-pixel: var(--font-silkscreen), monospace;
+  --font-term: var(--font-vt323), monospace;
+  --font-note: "Courier New", monospace;
+  --text-ui: 13px;
+  --text-small: 12px;
+  /* Silkscreen stays crisp only at multiples of 8px: use these, never clamp() */
+  --pixel-16: 16px;
+  --pixel-24: 24px;
+  --pixel-32: 32px;
+  --pixel-48: 48px;
+  --pixel-64: 64px;
+
+  /* Sizes */
+  --taskbar-h: 40px;
+  --titlebar-h: 24px;
+  --titlebar-h-mobile: 34px;
+  --bevel: 2px;
+
+  /* Layers */
+  --z-window: 10;
+  --z-taskbar: 9999;
+  --z-menu: 10000;
+  --z-dialog: 20000;
+  --z-screen: 30000;
+
+  /* Bevel recipes */
+  --raised-border: var(--hi) var(--dk) var(--dk) var(--hi);
+  --raised-shadow: inset -1px -1px 0 var(--lo), inset 1px 1px 0 var(--hi-soft);
+  --sunken-border: var(--lo) var(--hi) var(--hi) var(--lo);
+  --sunken-shadow: inset 1px 1px 0 var(--dk);
+  --pressed-border: var(--dk) var(--hi) var(--hi) var(--dk);
+  --pressed-shadow: inset 1px 1px 0 var(--lo);
+
+  color-scheme: light;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font: var(--text-ui) / 1.45 var(--font-ui);
+  color: var(--ink);
+  background: var(--desk);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Selectable text inside windows */
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Desktop background */
+.desktop-bg {
+  background:
+    radial-gradient(1200px 700px at 70% 30%, var(--desk-glow) 0, transparent 70%),
+    repeating-linear-gradient(0deg, var(--desk-scanline) 0 1px, transparent 1px 3px),
+    var(--desk);
+}
+
+/* Pixel font: crisp rendering */
+.pixel {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  line-height: 1;
+  -webkit-font-smoothing: none;
+}
+
+/* ---------- Bevels ---------- */
+.bevel-raised {
+  background: var(--chrome);
+  border: var(--bevel) solid;
+  border-color: var(--raised-border);
+  box-shadow: var(--raised-shadow);
+}
+
+.bevel-sunken {
+  background: var(--field);
+  border: var(--bevel) solid;
+  border-color: var(--sunken-border);
+  box-shadow: var(--sunken-shadow);
+}
+
+/* Sunken panel on grey (clock tray, status bar cells) */
+.bevel-sunken.is-chrome {
+  background: var(--chrome);
+}
+
+/* Pressed state, usable on any raised element */
+.bevel-pressed,
+.bevel-raised.is-pressed {
+  border-color: var(--pressed-border);
+  box-shadow: var(--pressed-shadow);
+}
+
+/* "On" toggle (active taskbar button): pressed + checker dither */
+.bevel-raised.is-on {
+  border-color: var(--pressed-border);
+  box-shadow: var(--pressed-shadow);
+  background: repeating-conic-gradient(#ddd 0 25%, var(--chrome) 0 50%) 0 0 / 2px 2px;
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 30px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+.btn:active {
+  border-color: var(--pressed-border);
+  box-shadow: var(--pressed-shadow);
+}
+
+.btn.is-primary {
+  font-weight: 700;
+}
+
+/* Focus: dotted inset outline, the classic look. Applies to every bevelled control,
+   including title-bar buttons. */
+.bevel-raised:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

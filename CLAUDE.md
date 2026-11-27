@@ -1,0 +1,116 @@
+# AymanOS — portfolio website
+
+Personal portfolio for **Ayman Aqeel Valakundil**, designed as a late-90s desktop operating system.
+Visitors click around the "OS" (desktop icons, windows, Start menu, taskbar) to learn about Ayman.
+Domain: aymanaqeel.dev. Deploy target: Vercel.
+
+## Visual reference
+`reference/retro-prototype.html` is the approved look and behaviour. Open it in a browser before building UI.
+Match its feel (bevelled grey chrome, green title bars, coral accent, deep-green desktop, Silkscreen wordmark,
+VT323 terminal) but build it properly as components. It is a reference, not code to copy wholesale.
+
+## Stack
+- Next.js 16 (App Router, Turbopack, Cache Components on) + TypeScript (strict). Next 16 differs from older
+  docs: read `AGENTS.md` and the bundled guides in `node_modules/next/dist/docs/` before writing Next code.
+- Plain CSS (CSS Modules + one `globals.css` with design tokens and bevel utilities). No Tailwind for the chrome:
+  the bevel borders and inset shadows are easier and cleaner in plain CSS.
+- Zustand for the window manager state
+- No UI kit. Pointer events for dragging (no drag library needed)
+- Fonts via `next/font/google`: Silkscreen, VT323. UI font: Tahoma/Verdana system stack
+
+## Content
+All personal content lives in `src/content/content.ts`. Components must read from it, never hard-code text.
+Adding a project = adding an object to that file. Nothing in the UI should need to change.
+
+## Structure
+```
+src/
+  app/            layout.tsx, page.tsx, globals.css, opengraph-image, sitemap
+                  styleguide/ (temporary, noindex: tokens + bevels test page; delete once the OS is built)
+  content/        content.ts (single source of truth)
+  os/             Desktop, Taskbar, StartMenu, Window, BootScreen, ShutdownScreen, FindDialog
+  apps/           Welcome, About, Projects, ProjectDetail, Skills, Experience, Education, Terminal, Mail, RecycleBin
+  store/          windows.ts (Zustand: open, focus, minimize, maximize, close, z-order, positions)
+  lib/            terminal commands, search index
+```
+
+Each app is a component registered in one `apps/registry.ts` map:
+`{ id, title, label, icon, defaultSize, component }`. The Desktop, Start menu, Find dialog and Terminal
+`open <app>` command all read from this registry.
+
+## Behaviour to keep
+- Boot screen (~1.5s, skippable on click, skipped under prefers-reduced-motion), then Welcome opens
+- Windows: drag by title bar, focus on click, minimize to taskbar, maximize (button or double-click), close
+- Taskbar buttons toggle minimize/restore; live clock in the tray
+- Start menu: apps, social links, Find (Ctrl/Cmd+K), Shut down (with a "safe to close" screen, click to reboot)
+- Terminal: help, whoami, ls, open <app>, projects, skills, contact, clear, `sudo hire-me` easter egg, history with ↑/↓
+- Mail: real sending through a Next.js route handler (Resend or similar). Keys go in env vars, never in code
+- Each app has its own URL (`/?app=projects`, `/?app=projects&p=aires`) so links can be shared
+
+## Mobile (below 700px)
+No dragging. Desktop becomes an icon grid and apps open full-screen with a close button. This must feel
+intentional, not broken.
+
+## Accessibility and SEO
+- Every icon and window control is a real `<button>` with a label; Esc closes dialogs; visible focus states
+- Respect prefers-reduced-motion
+- Render a crawlable, server-side summary (name, role, projects, contact) for search engines and link previews,
+  plus proper metadata and an Open Graph image
+
+## Working rules (always follow)
+- **Never guess. Ask first.** If anything is unclear (content about Ayman, a design decision, a library choice,
+  how a feature should behave), stop and ask Ayman before writing code. Never make up personal details,
+  dates, numbers, links, clients or project facts. If content is missing, leave a clear `TODO(ayman)` and ask.
+- **Check your own work before saying it's done.** After every task:
+  1. Run `npm run lint` and `npm run build` and fix any errors.
+  2. Start `npm run dev` and open http://localhost:3000 in the connected browser.
+  3. Click through what you just built (open, drag, minimize, maximize and close windows; use the
+     taskbar and Start menu) and check the console for errors.
+  4. Check it at desktop width and at phone width (375px).
+  5. Report to Ayman: what you tested, what works, any problems you found and fixed, and anything still
+     broken or that needs his decision. If no browser is connected, say so instead of claiming it looks right.
+- **Update this file when you finish.** At the end of every task, update CLAUDE.md before you stop:
+  tick off items in the Progress log, record any decisions made (and why) under Decisions, and note what
+  should come next. Keep it short and accurate. This file is the memory between sessions.
+
+## Conventions
+- Small components, typed props, no `any`
+- Run `npm run lint` and `npm run build` before calling a task done
+- Commit after each working feature
+
+## Decisions
+- Retro late-90s OS look chosen over a modern macOS-style look (Nov 2026)
+- Skills shown as grouped lists, not percentage bars: the CV does not rate skill levels
+- Maqell Tech: Ayman is Co-founder (since Nov 2026). Keep the other partner unnamed ("a two-person studio").
+  The gym pitch is mentioned without naming the client. Maqell Tech has no website yet, so don't link to one
+- Links: GitHub, LinkedIn and Instagram (@ayymaaaann). The prototype's other sample content is not used
+- Education is its own app (diploma/school icon), not a section in Experience
+- About text and Recycle Bin jokes: at step 3, draft them from content.ts and the CV summary for Ayman to
+  approve. No invented personal facts
+- Contrast: meet WCAG AA, staying as close to the prototype as possible. Changed tokens: `--muted #505050`
+  (was #555/#6a6a6a), title-bar gradient ends at `--title2-text #248068` (was #2a9479),
+  inactive title bar `#5e5e5e→#767676` with white text (was #7d7d7d→#b0b0b0, #e4e4e4 text).
+  `--title2 #2a9479` stays for decoration that has no text on it
+- Visible dotted focus outline on all bevelled buttons, including title-bar buttons
+- Tahoma fallback (Verdana / system sans on Mac and phones) is accepted
+- Silkscreen: fixed sizes in multiples of 8px only (`--pixel-16/24/32/48/64`), never clamp(). Only weight 700
+  is loaded. VT323 is not preloaded (only needed once the terminal opens)
+- Git branch is `main`. `AGENTS.md` (Next.js agent notes, maintained by `next dev`) is kept and committed
+- Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
+  `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
+  `.pixel`, `.desktop-bg`, `.selectable`
+
+## Progress log
+- [x] 1. Scaffold project, tokens, fonts (Nov 27 2026; /styleguide matches the prototype's bevels exactly)
+- [ ] 2. Desktop, taskbar, boot screen, window manager
+- [ ] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (+ drafts of About / Recycle Bin text for approval)
+- [ ] 4. Start menu, Find (Ctrl/Cmd+K), Terminal
+- [ ] 5. Mobile layout
+- [ ] 6. Mail sending (Resend)
+- [ ] 7. Shareable URLs, SEO, Open Graph image
+- [ ] 8. Deploy to Vercel at aymanaqeel.dev
+
+## Next up
+Step 2: desktop, taskbar with clock, boot screen, Zustand window manager + Window component (add `zustand`).
+Fix the Welcome window covering the first desktop icons. Note: Cache Components is on, so anything reading
+`useSearchParams` (shareable URLs) must sit inside a `<Suspense>` boundary.

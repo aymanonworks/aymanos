@@ -1,0 +1,260 @@
+/* Temporary style check page. Window/title-bar styles here are samples only;
+   the real Window component gets its own module in step 2. */
+
+.page {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  padding: 24px;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* Wordmark (decorative) */
+.mark {
+  position: fixed;
+  right: 4vw;
+  bottom: calc(var(--taskbar-h) + 5vh);
+  text-align: right;
+  color: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+
+.mark b {
+  display: block;
+  font-weight: 700;
+  font-size: var(--pixel-64);
+  letter-spacing: -1px;
+}
+
+.mark span {
+  font: 15px var(--font-ui);
+}
+
+/* Sample window */
+.win {
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  width: 520px;
+  max-width: 100%;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--titlebar-h);
+  padding: 0 3px 0 6px;
+  font-weight: 700;
+  background: var(--titlebar-active);
+  color: var(--titlebar-active-ink);
+}
+
+.inactive .titlebar {
+  background: var(--titlebar-inactive);
+  color: var(--titlebar-inactive-ink);
+}
+
+.titlebar svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titleBtn {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font: 700 11px/1 var(--font-ui);
+  color: #000;
+}
+
+.titleBtn:active {
+  border-color: var(--pressed-border);
+  box-shadow: var(--pressed-shadow);
+}
+
+.titleBtn:focus-visible {
+  outline-offset: -4px;
+}
+
+.body {
+  margin-top: 3px;
+  padding: 16px;
+}
+
+.body h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.field {
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+
+.tip {
+  color: var(--muted);
+  font-size: var(--text-small);
+  margin: 12px 0 0;
+}
+
+.statusbar {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: var(--text-small);
+}
+
+.statusbar > div {
+  padding: 2px 8px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.term {
+  background: var(--term-bg);
+  color: var(--term-ink);
+  font: 19px/1.25 var(--font-term);
+  padding: 10px 12px;
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.swatch {
+  font-size: var(--text-small);
+  padding: 4px;
+}
+
+.swatch i {
+  display: block;
+  height: 28px;
+  margin-bottom: 4px;
+  border: 1px solid var(--dk);
+}
+
+.pixelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.sectionGap {
+  margin-top: 16px;
+}
+
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--taskbar-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-width: 2px 0 0;
+  z-index: var(--z-taskbar);
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  font-weight: 700;
+}
+
+.task {
+  width: 160px;
+  height: 30px;
+  text-align: left;
+  padding: 0 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.findBtn {
+  height: 30px;
+}
+
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-on);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #888;
+}
+
+.bottomPad {
+  height: 60px;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 8px;
+  }
+  .mark b {
+    font-size: var(--pixel-32);
+  }
+  .titlebar {
+    height: var(--titlebar-h-mobile);
+  }
+  .titleBtn {
+    width: 30px;
+    height: 26px;
+  }
+  .task {
+    width: auto;
+    max-width: 120px;
+  }
+}
