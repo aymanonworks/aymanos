@@ -109,7 +109,17 @@ intentional, not broken.
 - Personal content comes from content.ts; generic OS chrome strings (button labels, tips) live in components
 - Welcome heading is "Hi, I'm Ayman." + `profile.tagline` (the prototype's sample line is not used)
 - Boot screen is skippable by click or any key; under reduced motion it closes immediately
-- Start button is shown in the taskbar but does nothing until step 4
+- Shell state (`src/store/shell.ts`): phase booting/on/off, Start menu open, Find open (only one of the two at
+  a time). Shut down closes every window; clicking the "safe to close" screen boots again and reopens Welcome
+- Start menu: About, Projects, Experience, Education, Skills, Terminal; then GitHub / LinkedIn / Instagram;
+  then Find (shows ⌘K on Apple devices, Ctrl+K elsewhere, hidden on phones) and Shut down. ARIA menu with
+  arrow/Home/End keys, Esc returns focus to Start, click outside closes
+- Find: apps, projects (matched on name, stack, kind, year) and individual skills (open Skills). Combobox +
+  listbox, arrows/Enter/Esc, click outside closes, focus returns to where it was. Taskbar Find button hidden
+  on phones (Start menu has it)
+- Terminal: commands in `src/lib/terminal.ts` (pure, returns output + effect). Extra prototype commands kept:
+  `date`, `shutdown`. `open` also accepts project ids/names. `sudo hire-me` opens Mail once it exists, until
+  then prints the email. Apps get the desktop app list via an `apps` prop (no registry import cycles)
 - Project detail windows are generated from `projects` in content.ts (`src/apps/projectApps.tsx`, ids
   `project-<id>`, hidden from the desktop). Buttons: "Visit live site" (if `live`), "View code" (if `repo`),
   "Back to Projects"; links open in a new tab
@@ -129,13 +139,14 @@ intentional, not broken.
 - [x] 2. Desktop, taskbar, boot screen, window manager (Nov 27 2026; only the Welcome app is registered so far)
 - [x] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (Nov 27 2026). About text (Ayman's own
   wording) and Recycle Bin jokes approved
-- [ ] 4. Start menu, Find (Ctrl/Cmd+K), Terminal
+- [x] 4. Start menu, Find (Ctrl/Cmd+K), Terminal (Nov 27 2026)
 - [ ] 5. Mobile layout
 - [ ] 6. Mail sending (Resend)
 - [ ] 7. Shareable URLs, SEO, Open Graph image
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
-Step 4: Start menu (apps, social links, Find, Shut down + "safe to
-close" screen), Ctrl/Cmd+K Find dialog, Terminal. Note: Cache Components is on, so anything reading
+Step 5: mobile pass (below 700px): desktop icon grid instead of one column, full-screen apps with a clear
+close button, Skills tabs that visibly scroll, and check Start menu / Terminal on a phone.
+Note: Cache Components is on, so anything reading
 `useSearchParams` (shareable URLs, step 7) must sit inside a `<Suspense>` boundary.

@@ -63,6 +63,12 @@
   flex: none;
 }
 
+.find {
+  height: 30px;
+  min-height: 30px;
+  flex: none;
+}
+
 .tray {
   display: flex;
   align-items: center;
@@ -87,5 +93,8 @@
   .task {
     width: auto;
     max-width: 120px;
+  }
+  .find {
+    display: none;
   }
 }

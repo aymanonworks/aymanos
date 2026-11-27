@@ -101,3 +101,40 @@ export function makeFileIcon(color: string) {
   }
   return FileIcon;
 }
+
+export function TerminalIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
+      <rect x="3" y="6" width="34" height="28" fill="#0c120f" stroke="#222" />
+      <path d="M8 14l6 5-6 5" stroke="#8ff0c4" strokeWidth="2.5" fill="none" />
+      <path d="M17 26h10" stroke="#ff6b4a" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
+      <circle cx="20" cy="20" r="15" fill="#3b82c4" stroke="#222" />
+      <path d="M5 20h30M20 5c-6 8-6 22 0 30M20 5c6 8 6 22 0 30" stroke="#fff" fill="none" />
+    </svg>
+  );
+}
+
+export function FindIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
+      <circle cx="17" cy="17" r="10" fill="#e3f2fd" stroke="#222" strokeWidth="3" />
+      <path d="M25 25l9 9" stroke="#222" strokeWidth="4" />
+    </svg>
+  );
+}
+
+export function PowerIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
+      <circle cx="20" cy="21" r="13" fill="none" stroke="#c0392b" strokeWidth="4" />
+      <path d="M20 5v15" stroke="#c0392b" strokeWidth="4" />
+    </svg>
+  );
+}

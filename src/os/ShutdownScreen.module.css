@@ -1,0 +1,31 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: var(--screen-bg);
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-term);
+}
+
+.screen:focus-visible {
+  outline: 1px dotted #555;
+  outline-offset: -8px;
+}
+
+.main {
+  font-size: 22px;
+  color: var(--screen-warn);
+}
+
+.hint {
+  font-size: 16px;
+  color: var(--screen-ink);
+}

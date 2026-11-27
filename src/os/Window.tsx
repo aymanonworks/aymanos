@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type PointerEvent } from "react";
 import type { AppDefinition } from "@/apps/registry";
-import { getApp } from "@/apps/registry";
+import { desktopApps, getApp } from "@/apps/registry";
 import { isMobile } from "@/lib/media";
 import { useWindows } from "@/store/windows";
 import styles from "./Window.module.css";
@@ -18,6 +18,7 @@ type Drag = { pointerId: number; startX: number; startY: number; originX: number
 const KEEP_VISIBLE = 80;
 
 const hasApp = (id: string) => Boolean(getApp(id));
+const appList = desktopApps.map(({ id, label }) => ({ id, label }));
 
 export function Window({ app, active }: Props) {
   const state = useWindows((s) => s.windows[app.id]);
@@ -31,9 +32,10 @@ export function Window({ app, active }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const drag = useRef<Drag | null>(null);
 
-  // Move keyboard focus into a window when it opens.
+  // Move keyboard focus into a window when it opens, unless the app already focused something inside it.
   useEffect(() => {
-    rootRef.current?.focus({ preventScroll: true });
+    const root = rootRef.current;
+    if (root && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
   }, []);
 
   if (!state) return null;
@@ -138,7 +140,7 @@ export function Window({ app, active }: Props) {
         </button>
       </div>
       <div className={`selectable ${styles.body}`}>
-        <Body openApp={openApp} hasApp={hasApp} />
+        <Body openApp={openApp} hasApp={hasApp} apps={appList} />
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import {
   LogIcon,
   NotepadIcon,
   SkillsIcon,
+  TerminalIcon,
 } from "@/os/icons";
 import { About } from "./About";
 import { Education } from "./Education";
@@ -16,12 +17,15 @@ import { projectApps } from "./projectApps";
 import { Projects } from "./Projects";
 import { RecycleBin } from "./RecycleBin";
 import { Skills } from "./Skills";
+import { Terminal } from "./Terminal";
 import { Welcome } from "./Welcome";
 
 /** Props every app component receives from its window. */
 export type AppProps = {
   openApp: (id: string) => void;
   hasApp: (id: string) => boolean;
+  /** Desktop apps, for apps that list or search them (Terminal). */
+  apps: { id: string; label: string }[];
 };
 
 export type AppDefinition = {
@@ -89,6 +93,14 @@ const definitions: AppDefinition[] = [
     component: Skills,
   },
   {
+    id: "terminal",
+    title: `${firstName.toLowerCase()}@os: ~`,
+    label: "Terminal",
+    icon: TerminalIcon,
+    defaultSize: { width: 560, height: 340 },
+    component: Terminal,
+  },
+  {
     id: "bin",
     title: "Recycle Bin",
     label: "Recycle Bin",
@@ -105,6 +117,11 @@ export const apps: Record<string, AppDefinition> = Object.fromEntries(
 
 /** Desktop icon order. */
 export const desktopApps = definitions.filter((d) => !d.hidden);
+
+/** Start menu order: the apps, without Welcome and Recycle Bin. */
+export const startMenuApps = ["about", "projects", "experience", "education", "skills", "terminal"]
+  .map((id) => apps[id])
+  .filter((a): a is AppDefinition => Boolean(a));
 
 export function getApp(id: string): AppDefinition | undefined {
   return apps[id];

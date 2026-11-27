@@ -1,0 +1,84 @@
+.menu {
+  position: fixed;
+  left: 4px;
+  bottom: calc(var(--taskbar-h) + 2px);
+  width: 250px;
+  max-height: calc(100% - var(--taskbar-h) - 8px);
+  display: flex;
+  padding: 3px;
+  z-index: var(--z-menu);
+}
+
+/* Vertical "AymanOS" band */
+.side {
+  width: 30px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 8px 4px;
+  background: linear-gradient(0deg, var(--title1), var(--title2-text));
+  color: #fff;
+  font-size: var(--pixel-16);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.side em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.list {
+  flex: 1;
+  padding: 2px;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 10px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.item:hover,
+.item:focus-visible,
+.item:focus {
+  background: var(--title1);
+  color: #fff;
+  outline: none;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.kbd {
+  margin-left: auto;
+  font: 11px var(--font-ui);
+  opacity: 0.8;
+}
+
+.sep {
+  border: 0;
+  border-top: 1px solid var(--lo);
+  border-bottom: 1px solid #fff;
+  margin: 3px 2px;
+}
+
+/* Phones have no keyboard shortcut */
+@media (max-width: 700px) {
+  .kbd {
+    display: none;
+  }
+}
