@@ -116,7 +116,9 @@ intentional, not broken.
 - Education app shows the education entries plus certifications, awards and clubs from `extras`.
   Experience and Education share `LogList`
 - Skills: one tab per group (ARIA tabs, arrow/Home/End keys), skills shown as plain bevelled chips
-- About text is built in content.ts from existing fields (summary, languages, experience) so nothing is duplicated
+- About text is Ayman's own wording, stored as one array item per line in content.ts so paragraphs reflow.
+  Its last line mentions Mail, which arrives in step 6
+- Maqell Tech one-liner ("simply the best end-to-end tech solutions") sits in the Experience entry's detail
 - Recycle Bin jokes only joke about the site itself, never claim anything about Ayman's life
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
@@ -125,8 +127,8 @@ intentional, not broken.
 ## Progress log
 - [x] 1. Scaffold project, tokens, fonts (Nov 27 2026; /styleguide matches the prototype's bevels exactly)
 - [x] 2. Desktop, taskbar, boot screen, window manager (Nov 27 2026; only the Welcome app is registered so far)
-- [x] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (Nov 27 2026). About text and Recycle Bin
-  jokes are DRAFTS in content.ts (marked `DRAFT(ayman)`), live but still awaiting Ayman's approval
+- [x] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (Nov 27 2026). About text (Ayman's own
+  wording) and Recycle Bin jokes approved
 - [ ] 4. Start menu, Find (Ctrl/Cmd+K), Terminal
 - [ ] 5. Mobile layout
 - [ ] 6. Mail sending (Resend)
@@ -134,7 +136,6 @@ intentional, not broken.
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
-Waiting on Ayman: approve or edit the About and Recycle Bin drafts (`DRAFT(ayman)` in content.ts), and the
-`TODO(ayman)` Maqell Tech one-liner. Then step 4: Start menu (apps, social links, Find, Shut down + "safe to
+Step 4: Start menu (apps, social links, Find, Shut down + "safe to
 close" screen), Ctrl/Cmd+K Find dialog, Terminal. Note: Cache Components is on, so anything reading
 `useSearchParams` (shareable URLs, step 7) must sit inside a `<Suspense>` boundary.

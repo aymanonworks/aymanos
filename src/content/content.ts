@@ -92,9 +92,9 @@ export const experience = [
     title: "Co-founder",
     org: "Maqell Tech",
     detail:
-      "Co-founded Maqell Tech, a two-person tech studio. Currently pitching a website and digital brand identity for a large gym in Kerala.",
-    // TODO(ayman): add a one-line description of what Maqell Tech offers. Maqell Tech has no website yet,
-    // so there is no link for now. Do not name the gym or the other partner (Ayman's choice).
+      "Co-founded Maqell Tech, a two-person tech studio: simply the best end-to-end tech solutions. Currently pitching a website and digital brand identity for a large gym in Kerala.",
+    // Maqell Tech has no website yet, so there is no link for now. Do not name the gym or the other
+    // partner (Ayman's choice).
   },
   {
     when: "Ongoing",
@@ -123,27 +123,25 @@ export const extras = {
   clubs: ["Web Development Club", "Cybersecurity Club", "Robotics Club"],
 };
 
-// DRAFT(ayman): About text, awaiting Ayman's approval. Built only from facts above (profile,
-// languages and experience); nothing new is claimed. Shown in the About me.txt window.
-const languageLine = profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ");
+// About me.txt (approved by Ayman, Nov 2026). One array item per line; paragraphs are single
+// lines so the Notepad window can reflow them at any width.
+export const about = [
+  "Hi, I'm Ayman.",
+  "",
+  "I'm a full-stack developer (MERN + TypeScript, Next.js, Supabase) from Malappuram, Kerala, and a 3rd-year Integrated MCA student at Rajagiri College of Social Sciences.",
+  "",
+  "I like clean, fun interfaces and shipping things people actually use. My AI resume analyzer has reviewed 70+ student resumes, and my first site sold books to 120+ local buyers.",
+  "",
+  "Right now:",
+  " - co-running Maqell Tech, a two-person tech studio",
+  " - looking for internships in full-stack development and AI automation",
+  "",
+  "I speak Malayalam, English and Hindi, with a little Arabic and French.",
+  "",
+  "> Open Projects to see my work, or Mail to say hi.",
+].join("\n");
 
-export const about = `Hi, I'm ${profile.name}.
-
-${profile.role} and ${profile.company.title.toLowerCase()} of ${profile.company.name}.
-Based in ${profile.location}.
-
-${profile.summary}
-
-Right now:
- - building ${profile.company.name}, a two-person tech studio
- - pitching a website and digital brand identity for a large gym in Kerala
-
-Languages: ${languageLine}
-
-> Open Projects to see my work.`;
-
-// DRAFT(ayman): Recycle Bin jokes, awaiting Ayman's approval. They joke about the site itself,
-// not about Ayman's life, so they make no personal claims.
+// Recycle Bin (approved by Ayman, Nov 2026). Jokes about the site itself, no personal claims.
 export const recycleBin = [
   {
     name: "skill-meters.png",
