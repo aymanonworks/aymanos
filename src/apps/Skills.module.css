@@ -9,8 +9,6 @@
   margin-bottom: -2px;
   position: relative;
   z-index: 1;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .tab {
@@ -42,4 +40,12 @@
 
 .item {
   padding: 6px 10px;
+}
+
+/* Phones: tabs wrap onto a second row (like multi-row property sheets) so none are hidden. */
+@media (max-width: 700px) {
+  .tabs {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
 }

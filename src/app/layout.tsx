@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Silkscreen, VT323 } from "next/font/google";
 import { profile } from "@/content/content";
 import "./globals.css";
@@ -23,6 +23,12 @@ const vt323 = VT323({
 export const metadata: Metadata = {
   title: `AymanOS · ${profile.fullName}`,
   description: `${profile.fullName}, ${profile.role}. ${profile.tagline}`,
+};
+
+// viewport-fit=cover lets the taskbar sit above the iPhone home indicator (see --safe-bottom).
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#1f5e52",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

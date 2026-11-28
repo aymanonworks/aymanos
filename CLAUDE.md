@@ -130,6 +130,10 @@ intentional, not broken.
   Its last line mentions Mail, which arrives in step 6
 - Maqell Tech one-liner ("simply the best end-to-end tech solutions") sits in the Experience entry's detail
 - Recycle Bin jokes only joke about the site itself, never claim anything about Ayman's life
+- Mobile (≤700px): desktop icons become a 4-column grid at the top (44px icons); every app is full-screen
+  with no drag and no maximize; title bar 38px with 36×30 buttons for touch; Skills tabs wrap onto a second
+  row instead of scrolling; phone taskbar buttons share the width equally (max 120px). `viewport-fit=cover`
+  plus `--safe-bottom` keeps the taskbar above the iPhone home indicator (`--taskbar-total` = 40px + inset)
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
   `.pixel`, `.desktop-bg`, `.selectable`
@@ -140,13 +144,13 @@ intentional, not broken.
 - [x] 3. Apps: About, Projects, Skills, Experience, Education, Recycle Bin (Nov 27 2026). About text (Ayman's own
   wording) and Recycle Bin jokes approved
 - [x] 4. Start menu, Find (Ctrl/Cmd+K), Terminal (Nov 27 2026)
-- [ ] 5. Mobile layout
+- [x] 5. Mobile layout (Nov 29 2026)
 - [ ] 6. Mail sending (Resend)
 - [ ] 7. Shareable URLs, SEO, Open Graph image
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
-Step 5: mobile pass (below 700px): desktop icon grid instead of one column, full-screen apps with a clear
-close button, Skills tabs that visibly scroll, and check Start menu / Terminal on a phone.
+Step 6: Mail app with real sending through a Next.js route handler (Resend), honeypot + rate limiting, API key
+in env vars. Needs from Ayman: a Resend account/API key and which address mail should arrive at.
 Note: Cache Components is on, so anything reading
 `useSearchParams` (shareable URLs, step 7) must sit inside a `<Suspense>` boundary.

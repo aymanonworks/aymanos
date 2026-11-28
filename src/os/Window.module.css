@@ -105,8 +105,12 @@
     cursor: default;
   }
   .ctrl {
-    width: 30px;
-    height: 26px;
+    width: 36px;
+    height: 30px;
+    font-size: 13px;
+  }
+  .title {
+    font-size: 14px;
   }
   .maxBtn {
     display: none;

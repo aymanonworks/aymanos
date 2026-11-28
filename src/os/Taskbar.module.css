@@ -3,11 +3,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: var(--taskbar-h);
+  height: var(--taskbar-total);
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px;
+  padding: 4px 4px calc(4px + var(--safe-bottom));
   border-width: 2px 0 0;
   z-index: var(--z-taskbar);
 }
@@ -90,7 +90,9 @@
 }
 
 @media (max-width: 700px) {
+  /* Equal shares so a short label isn't squeezed by a long one. */
   .task {
+    flex: 1 1 0;
     width: auto;
     max-width: 120px;
   }

@@ -71,8 +71,12 @@
 
   /* Sizes */
   --taskbar-h: 40px;
+  /* Space under the taskbar for the iPhone home indicator (0 elsewhere). */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --taskbar-total: calc(var(--taskbar-h) + var(--safe-bottom));
   --titlebar-h: 24px;
-  --titlebar-h-mobile: 34px;
+  /* Phones: taller title bar and bigger window buttons for touch. */
+  --titlebar-h-mobile: 38px;
   --bevel: 2px;
 
   /* Layers */
@@ -122,6 +126,11 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Selectable text inside windows */

@@ -1,9 +1,9 @@
 .menu {
   position: fixed;
   left: 4px;
-  bottom: calc(var(--taskbar-h) + 2px);
+  bottom: calc(var(--taskbar-total) + 2px);
   width: 250px;
-  max-height: calc(100% - var(--taskbar-h) - 8px);
+  max-height: calc(100% - var(--taskbar-total) - 8px);
   display: flex;
   padding: 3px;
   z-index: var(--z-menu);
