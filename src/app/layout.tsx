@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Silkscreen, VT323 } from "next/font/google";
 import { profile } from "@/content/content";
 import { siteName, siteUrl } from "@/lib/site";
@@ -55,7 +56,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${silkscreen.variable} ${vt323.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: one page view per visit (all apps live on "/"). */}
+        <Analytics />
+      </body>
     </html>
   );
 }
