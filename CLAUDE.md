@@ -154,8 +154,8 @@ intentional, not broken.
   wording) and Recycle Bin jokes approved
 - [x] 4. Start menu, Find (Ctrl/Cmd+K), Terminal (Nov 27 2026)
 - [x] 5. Mobile layout (Nov 29 2026)
-- [x] 6. Mail sending (Resend) (Nov 30 2026; one real test sent from localhost and one from the live site, both
-  accepted by Resend; arrival in Gmail to be confirmed by Ayman)
+- [x] 6. Mail sending (Resend) (Nov 30 2026; real tests from localhost and the live site both arrived in
+  Ayman's Gmail, confirmed by Ayman)
 - [ ] 7. Shareable URLs, SEO, Open Graph image
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
