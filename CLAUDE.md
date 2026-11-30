@@ -164,6 +164,14 @@ intentional, not broken.
   different Vercel account; Ayman chose to replace it. Moved by adding both names to the `aymanos` project and
   verifying with two `_vercel` TXT records at Porkbun (they can stay). Apex is canonical, www redirects to it.
   The old project still exists in the other account, just without the domain
+- Vercel Web Analytics (Dec 1 2026): `<Analytics />` from `@vercel/analytics/next` in the root layout. It
+  reports `usePathname()`, which is always `/` here, so it sends ONE page view per page load. The view does
+  carry the full URL (so a shared `?app=…` link's query is in the payload), but opening/switching windows
+  after load (`replaceState` to `?app=…`) sends nothing. Shows: visits, unique visitors, referrers, countries,
+  devices, browsers, OS. Doesn't show: which apps/projects people open. Custom events (`track()`) would, but
+  they need a Pro plan (project is on Hobby). On Vercel the script is served from a random path
+  (`/e0dca8d030cce675/…`, set by Vercel), not `/_vercel/insights/`, so ad blockers miss it more often.
+  In dev it loads a debug script that only logs to the console
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
   `.pixel`, `.desktop-bg`, `.selectable`
