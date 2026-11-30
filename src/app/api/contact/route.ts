@@ -2,8 +2,8 @@ import { Resend } from "resend";
 import { profile } from "@/content/content";
 import { HONEYPOT_FIELD, validateContact, type ContactResponse } from "@/lib/contact";
 
-/** Resend's shared test sender. Swap for an address on aymanaqeel.dev once that domain is verified. */
-const FROM = "AymanOS <onboarding@resend.dev>";
+/** Sender on Ayman's own domain (verified in Resend). Nobody reads this inbox: replies go to the visitor via reply-to. */
+const FROM = `AymanOS <hello@${profile.domain}>`;
 
 // Rate limit: at most LIMIT attempts per IP per WINDOW_MS. Kept in memory, so it is per server
 // instance (enough to stop one person or script hammering the form, not a distributed attack).
