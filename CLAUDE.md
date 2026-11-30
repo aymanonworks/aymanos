@@ -127,13 +127,22 @@ intentional, not broken.
   Experience and Education share `LogList`
 - Skills: one tab per group (ARIA tabs, arrow/Home/End keys), skills shown as plain bevelled chips
 - About text is Ayman's own wording, stored as one array item per line in content.ts so paragraphs reflow.
-  Its last line mentions Mail, which arrives in step 6
 - Maqell Tech one-liner ("simply the best end-to-end tech solutions") sits in the Experience entry's detail
 - Recycle Bin jokes only joke about the site itself, never claim anything about Ayman's life
 - Mobile (≤700px): desktop icons become a 4-column grid at the top (44px icons); every app is full-screen
   with no drag and no maximize; title bar 38px with 36×30 buttons for touch; Skills tabs wrap onto a second
   row instead of scrolling; phone taskbar buttons share the width equally (max 120px). `viewport-fit=cover`
   plus `--safe-bottom` keeps the taskbar above the iPhone home indicator (`--taskbar-total` = 40px + inset)
+- Mail (`src/apps/Mail.tsx` → `POST /api/contact`, `src/app/api/contact/route.ts`): sends with the `resend`
+  package to `profile.email`, reply-to = visitor, from `onboarding@resend.dev` (Resend's test sender, which can
+  only deliver to the Resend account's own address, i.e. Ayman). Switch `FROM` to an aymanaqeel.dev address once
+  the domain is verified in Resend (step 8). Success is shown only when Resend returns an email id
+- Mail spam protection: honeypot field `website` (refused with a generic error, never a fake "sent"),
+  same-origin check, server validation shared with the client (`src/lib/contact.ts`: email format, 10–5000
+  chars), rate limit of 3 attempts per IP per 10 min counted before validation. The limit is in memory, so it
+  is per server instance: fine for casual abuse; use Vercel Firewall rate limiting if real spam shows up
+- `RESEND_API_KEY` lives in `.env` locally (gitignored, never committed) and in the Vercel project env. The key
+  is send-only, so it can't read delivery status: check the Resend dashboard or Gmail instead
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
   `.pixel`, `.desktop-bg`, `.selectable`
@@ -145,12 +154,13 @@ intentional, not broken.
   wording) and Recycle Bin jokes approved
 - [x] 4. Start menu, Find (Ctrl/Cmd+K), Terminal (Nov 27 2026)
 - [x] 5. Mobile layout (Nov 29 2026)
-- [ ] 6. Mail sending (Resend)
+- [x] 6. Mail sending (Resend) (Nov 30 2026; one real test sent from localhost and one from the live site, both
+  accepted by Resend; arrival in Gmail to be confirmed by Ayman)
 - [ ] 7. Shareable URLs, SEO, Open Graph image
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
-Step 6: Mail app with real sending through a Next.js route handler (Resend), honeypot + rate limiting, API key
-in env vars. Needs from Ayman: a Resend account/API key and which address mail should arrive at.
+Step 7: shareable URLs (`/?app=projects`, `/?app=projects&p=aires`), SEO metadata, a crawlable server-rendered
+summary (name, role, projects, contact), Open Graph image, sitemap. Delete the temporary /styleguide page.
 Note: Cache Components is on, so anything reading
 `useSearchParams` (shareable URLs, step 7) must sit inside a `<Suspense>` boundary.
