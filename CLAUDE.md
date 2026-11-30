@@ -134,9 +134,10 @@ intentional, not broken.
   row instead of scrolling; phone taskbar buttons share the width equally (max 120px). `viewport-fit=cover`
   plus `--safe-bottom` keeps the taskbar above the iPhone home indicator (`--taskbar-total` = 40px + inset)
 - Mail (`src/apps/Mail.tsx` → `POST /api/contact`, `src/app/api/contact/route.ts`): sends with the `resend`
-  package to `profile.email`, reply-to = visitor, from `onboarding@resend.dev` (Resend's test sender, which can
-  only deliver to the Resend account's own address, i.e. Ayman). Switch `FROM` to an aymanaqeel.dev address once
-  the domain is verified in Resend (step 8). Success is shown only when Resend returns an email id
+  package to `profile.email`, reply-to = visitor, from `AymanOS <hello@aymanaqeel.dev>` (built from
+  `profile.domain`; Ayman's choice, Dec 1 2026). Nobody reads hello@: replies go to the visitor. aymanaqeel.dev
+  is verified in Resend (DKIM `resend._domainkey`, `send` subdomain, DMARC `p=none` at Porkbun). Success is
+  shown only when Resend returns an email id
 - Mail spam protection: honeypot field `website` (refused with a generic error, never a fake "sent"),
   same-origin check, server validation shared with the client (`src/lib/contact.ts`: email format, 10–5000
   chars), rate limit of 3 attempts per IP per 10 min counted before validation. The limit is in memory, so it
@@ -177,10 +178,11 @@ intentional, not broken.
 - [x] 6. Mail sending (Resend) (Nov 30 2026; real tests from localhost and the live site both arrived in
   Ayman's Gmail, confirmed by Ayman)
 - [x] 7. Shareable URLs, SEO, Open Graph image (Nov 30 2026)
-- [ ] 8. Deploy to Vercel at aymanaqeel.dev (domain connected and live Dec 1 2026; still to do: verify the domain
-  in Resend and switch the Mail `FROM` to an aymanaqeel.dev address)
+- [x] 8. Deploy to Vercel at aymanaqeel.dev (Dec 1 2026: domain live; Mail sends from hello@aymanaqeel.dev, live
+  test accepted by Resend)
 
 ## Next up
-Finish step 8: Ayman adds aymanaqeel.dev in Resend (Domains → Add) and puts Resend's DNS records at Porkbun.
-Once Resend shows it verified, change `FROM` in `src/app/api/contact/route.ts` to an aymanaqeel.dev address
-(Ayman to pick, e.g. hello@ or mail@), send one real test from the live site, then tick step 8.
+All 8 steps are done. Possible follow-ups, only if Ayman asks:
+- Remove aymanaqeel.dev from the old portfolio project in his other Vercel account (or delete that project)
+- If spam reaches Mail, add a Vercel Firewall rate-limit rule for `/api/contact`
+- New projects: add an object to `projects` in content.ts (nothing else changes)
