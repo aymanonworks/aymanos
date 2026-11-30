@@ -28,8 +28,8 @@ Adding a project = adding an object to that file. Nothing in the UI should need 
 ## Structure
 ```
 src/
-  app/            layout.tsx, page.tsx, globals.css, opengraph-image, sitemap
-                  styleguide/ (temporary, noindex: tokens + bevels test page; delete once the OS is built)
+  app/            layout.tsx, page.tsx, globals.css, SiteSummary.tsx, opengraph-image, icon.svg, sitemap,
+                  robots, api/contact (Mail route handler)
   content/        content.ts (single source of truth)
   os/             Desktop, Taskbar, StartMenu, Window, BootScreen, ShutdownScreen, FindDialog
   apps/           Welcome, About, Projects, ProjectDetail, Skills, Experience, Education, Terminal, Mail, RecycleBin
@@ -143,6 +143,21 @@ intentional, not broken.
   is per server instance: fine for casual abuse; use Vercel Firewall rate limiting if real spam shows up
 - `RESEND_API_KEY` lives in `.env` locally (gitignored, never committed) and in the Vercel project env. The key
   is send-only, so it can't read delivery status: check the Resend dashboard or Gmail instead
+- Shareable URLs (`src/lib/url.ts`, wired in `OS.tsx`): the address bar follows the front window via
+  `history.replaceState` (no extra history entries). `/` = Welcome, `?app=<id>`, `?app=projects&p=<project id>`
+  opens the Projects folder with that project on top. Unknown app → Welcome, unknown project → Projects. The
+  link is read from `window.location` after boot (no `useSearchParams`, so no Suspense needed); the boot
+  screen still plays first. Shut down resets the URL to `/`
+- SEO: title "Ayman Aqeel Valakundil · Full Stack Developer (MERN-TS) | AymanOS", description, canonical `/`,
+  Open Graph + Twitter large card. `metadataBase` / sitemap / robots use `src/lib/site.ts`, which reads Vercel's
+  `VERCEL_PROJECT_PRODUCTION_URL` (so it follows the production domain automatically; localhost in dev)
+- Crawlable summary: `SiteSummary.tsx` renders the whole portfolio as plain HTML (h1 name, role, summary,
+  projects, experience, education, skills, contact) plus schema.org `Person` JSON-LD, visually hidden with
+  `.visually-hidden` but read by search engines and screen readers. All of it comes from content.ts
+- OG image (`opengraph-image.tsx`, 1200×630, built at build time): the desktop with the Welcome window and
+  taskbar. Fonts are fetched from Google Fonts as TTF (Silkscreen for pixel text, Noto Sans for the rest,
+  since Tahoma isn't available there) and cached; if the fetch fails the image still renders
+- Favicon `icon.svg`: the four-colour Start logo on the desktop green. `/styleguide` deleted
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
   `.pixel`, `.desktop-bg`, `.selectable`
@@ -156,11 +171,10 @@ intentional, not broken.
 - [x] 5. Mobile layout (Nov 29 2026)
 - [x] 6. Mail sending (Resend) (Nov 30 2026; real tests from localhost and the live site both arrived in
   Ayman's Gmail, confirmed by Ayman)
-- [ ] 7. Shareable URLs, SEO, Open Graph image
+- [x] 7. Shareable URLs, SEO, Open Graph image (Nov 30 2026)
 - [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
 
 ## Next up
-Step 7: shareable URLs (`/?app=projects`, `/?app=projects&p=aires`), SEO metadata, a crawlable server-rendered
-summary (name, role, projects, contact), Open Graph image, sitemap. Delete the temporary /styleguide page.
-Note: Cache Components is on, so anything reading
-`useSearchParams` (shareable URLs, step 7) must sit inside a `<Suspense>` boundary.
+Step 8: connect aymanaqeel.dev to the Vercel project (needs Ayman: does he own the domain, and where is it
+registered?), make it the production domain, then verify it in Resend and switch the Mail `FROM` address to
+it. metadataBase/sitemap follow automatically via VERCEL_PROJECT_PRODUCTION_URL.

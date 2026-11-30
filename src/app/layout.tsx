@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Silkscreen, VT323 } from "next/font/google";
 import { profile } from "@/content/content";
+import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Only the bold weight is used (wordmark, boot screen, Start-menu band).
@@ -20,9 +21,29 @@ const vt323 = VT323({
   preload: false,
 });
 
+const title = `${profile.fullName} · ${profile.role} | ${siteName}`;
+const description = `${profile.fullName}, ${profile.role} from ${profile.location}. ${profile.tagline} ${profile.status}. A portfolio you can click around like a late-90s desktop.`;
+
 export const metadata: Metadata = {
-  title: `AymanOS · ${profile.fullName}`,
-  description: `${profile.fullName}, ${profile.role}. ${profile.tagline}`,
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  applicationName: siteName,
+  authors: [{ name: profile.fullName, url: siteUrl }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName,
+    title,
+    description,
+    locale: "en",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 // viewport-fit=cover lets the taskbar sit above the iPhone home indicator (see --safe-bottom).
