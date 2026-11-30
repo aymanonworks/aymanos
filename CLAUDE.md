@@ -179,7 +179,7 @@ intentional, not broken.
   Ayman's Gmail, confirmed by Ayman)
 - [x] 7. Shareable URLs, SEO, Open Graph image (Nov 30 2026)
 - [x] 8. Deploy to Vercel at aymanaqeel.dev (Dec 1 2026: domain live; Mail sends from hello@aymanaqeel.dev, live
-  test accepted by Resend)
+  test arrived in Ayman's Gmail, confirmed by Ayman)
 
 ## Next up
 All 8 steps are done. Possible follow-ups, only if Ayman asks:
