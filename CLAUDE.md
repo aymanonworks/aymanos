@@ -4,8 +4,8 @@ Personal portfolio for **Ayman Aqeel Valakundil**, designed as a late-90s deskto
 Visitors click around the "OS" (desktop icons, windows, Start menu, taskbar) to learn about Ayman.
 Domain: aymanaqeel.dev. Deploy target: Vercel.
 Repo: github.com/aymanonworks/aymanos (public). Vercel project `aymanos` (account aymanonworks) auto-deploys
-every push to `main`; public URL https://aymanos.vercel.app until the domain is connected (step 8). Other
-*.vercel.app aliases and preview URLs sit behind Vercel login (default deployment protection).
+every push to `main` to https://aymanaqeel.dev (www.aymanaqeel.dev 308-redirects to it; aymanos.vercel.app
+also still works). Other *.vercel.app aliases and preview URLs sit behind Vercel login (deployment protection).
 
 ## Visual reference
 `reference/retro-prototype.html` is the approved look and behaviour. Open it in a browser before building UI.
@@ -80,7 +80,7 @@ intentional, not broken.
 - Small components, typed props, no `any`
 - Run `npm run lint` and `npm run build` before calling a task done
 - Commit after each working feature, then push to `origin main` straight away without asking (Ayman's standing
-  instruction). Each push auto-deploys to https://aymanos.vercel.app, so only push once lint and build pass
+  instruction). Each push auto-deploys to https://aymanaqeel.dev, so only push once lint and build pass
 
 ## Decisions
 - Retro late-90s OS look chosen over a modern macOS-style look (Nov 2026)
@@ -158,6 +158,11 @@ intentional, not broken.
   taskbar. Fonts are fetched from Google Fonts as TTF (Silkscreen for pixel text, Noto Sans for the rest,
   since Tahoma isn't available there) and cached; if the fetch fails the image still renders
 - Favicon `icon.svg`: the four-colour Start logo on the desktop green. `/styleguide` deleted
+- Domain (Dec 1 2026): aymanaqeel.dev is registered at Porkbun; DNS (A 216.198.79.1, www CNAME to Vercel) was
+  already pointing at Vercel. It used to serve an older portfolio ("Ayman Aqeel — Full-Stack Developer") from a
+  different Vercel account; Ayman chose to replace it. Moved by adding both names to the `aymanos` project and
+  verifying with two `_vercel` TXT records at Porkbun (they can stay). Apex is canonical, www redirects to it.
+  The old project still exists in the other account, just without the domain
 - Bevel utilities in globals.css: `.bevel-raised`, `.bevel-sunken` (+ `.is-chrome` for grey wells),
   `.bevel-pressed` / `.is-pressed`, `.is-on` (checker, active taskbar button), `.btn` + `.is-primary`,
   `.pixel`, `.desktop-bg`, `.selectable`
@@ -172,9 +177,10 @@ intentional, not broken.
 - [x] 6. Mail sending (Resend) (Nov 30 2026; real tests from localhost and the live site both arrived in
   Ayman's Gmail, confirmed by Ayman)
 - [x] 7. Shareable URLs, SEO, Open Graph image (Nov 30 2026)
-- [ ] 8. Deploy to Vercel at aymanaqeel.dev (Vercel project + GitHub auto-deploy set up Nov 27 2026; domain still to connect)
+- [ ] 8. Deploy to Vercel at aymanaqeel.dev (domain connected and live Dec 1 2026; still to do: verify the domain
+  in Resend and switch the Mail `FROM` to an aymanaqeel.dev address)
 
 ## Next up
-Step 8: connect aymanaqeel.dev to the Vercel project (needs Ayman: does he own the domain, and where is it
-registered?), make it the production domain, then verify it in Resend and switch the Mail `FROM` address to
-it. metadataBase/sitemap follow automatically via VERCEL_PROJECT_PRODUCTION_URL.
+Finish step 8: Ayman adds aymanaqeel.dev in Resend (Domains → Add) and puts Resend's DNS records at Porkbun.
+Once Resend shows it verified, change `FROM` in `src/app/api/contact/route.ts` to an aymanaqeel.dev address
+(Ayman to pick, e.g. hello@ or mail@), send one real test from the live site, then tick step 8.
