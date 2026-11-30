@@ -1,0 +1,82 @@
+.pad {
+  padding: 16px;
+}
+
+.to {
+  padding: 6px 8px;
+  background: #f3f3f3;
+}
+
+.label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: 700;
+}
+
+.field {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 16px; /* 16px stops iOS zooming in on focus */
+  border-radius: 0;
+}
+
+.field:focus {
+  outline: 2px solid var(--title2-text);
+  outline-offset: 1px;
+}
+
+.field:disabled {
+  color: var(--muted);
+}
+
+.message {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.row button:disabled {
+  cursor: progress;
+  color: var(--muted);
+}
+
+.note {
+  margin: 10px 0 0;
+  color: var(--ink-2);
+}
+
+.error {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: #fde8e4;
+  border: 1px solid var(--danger);
+  color: var(--ink);
+}
+
+.sent {
+  padding: 10px 12px;
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+}
+
+.sent p {
+  margin: 0;
+}
+
+.sentTitle {
+  font-weight: 700;
+  margin-bottom: 4px !important;
+}

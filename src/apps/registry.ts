@@ -6,6 +6,7 @@ import {
   DiplomaIcon,
   FolderIcon,
   LogIcon,
+  MailIcon,
   NotepadIcon,
   SkillsIcon,
   TerminalIcon,
@@ -13,6 +14,7 @@ import {
 import { About } from "./About";
 import { Education } from "./Education";
 import { Experience } from "./Experience";
+import { Mail } from "./Mail";
 import { projectApps } from "./projectApps";
 import { Projects } from "./Projects";
 import { RecycleBin } from "./RecycleBin";
@@ -101,6 +103,14 @@ const definitions: AppDefinition[] = [
     component: Terminal,
   },
   {
+    id: "mail",
+    title: "New message",
+    label: "Mail",
+    icon: MailIcon,
+    defaultSize: { width: 460, height: 440 },
+    component: Mail,
+  },
+  {
     id: "bin",
     title: "Recycle Bin",
     label: "Recycle Bin",
@@ -119,7 +129,7 @@ export const apps: Record<string, AppDefinition> = Object.fromEntries(
 export const desktopApps = definitions.filter((d) => !d.hidden);
 
 /** Start menu order: the apps, without Welcome and Recycle Bin. */
-export const startMenuApps = ["about", "projects", "experience", "education", "skills", "terminal"]
+export const startMenuApps = ["about", "projects", "experience", "education", "skills", "terminal", "mail"]
   .map((id) => apps[id])
   .filter((a): a is AppDefinition => Boolean(a));
 

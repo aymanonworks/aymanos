@@ -138,3 +138,12 @@ export function PowerIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function MailIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
+      <rect x="4" y="9" width="32" height="22" fill="#fff" stroke="#222" />
+      <path d="M4 9l16 13 16-13" fill="none" stroke="#c0392b" strokeWidth="2" />
+    </svg>
+  );
+}
